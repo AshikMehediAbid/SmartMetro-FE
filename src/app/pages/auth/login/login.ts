@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { OtpVerificationType } from '../../../core/enums/OtpVerificationType';
 import { KeycloakService } from '../../../core/services/keycloak/keycloak-service';
 import { ToastService } from '../../../core/services/toast/toast-service';
+import { LoginModalService } from '../../../core/services/login-modal/login-modal-service';
 
 @Component({
   selector: 'app-login',
@@ -18,9 +19,16 @@ export class Login {
   router = inject(Router);
   keycloakService = inject(KeycloakService);
   private toastService = inject(ToastService);
+  loginModal = inject(LoginModalService);
 
   isLoading = false;
   errorMessage = '';
+
+  onClose() {
+    this.loginObj = new LoginModel();
+    this.errorMessage = '';
+    this.loginModal.close();
+  }
 
   onLogin() {
     const phoneNumber = this.loginObj.phoneNumber?.trim();
@@ -44,6 +52,7 @@ export class Login {
 
         // Email Not Verified
         if (!loginData.isEmailVerified && loginData.isEmailSent) {
+          this.onClose();
           this.router.navigate(['/verify-otp'], {
             queryParams: {
               email: loginData.accessToken,
@@ -61,7 +70,10 @@ export class Login {
           this._authService.saveToken(loginData.accessToken);
         }
 
-        this.router.navigate(['/home']);
+        this.onClose();
+
+        // 'reload' fires NavigationEnd even if we are already on /home, so the sidebar updates.
+        this.router.navigateByUrl('/home', { onSameUrlNavigation: 'reload' });
       },
       error: (error) => {
         this.isLoading = false;
@@ -74,10 +86,12 @@ export class Login {
   }
 
   onRegisterClick() {
+    this.onClose();
     this.router.navigate(['/register']);
   }
 
   onRecoveryPasswordClick() {
+    this.onClose();
     this.router.navigate(['/recover-password']);
   }
 

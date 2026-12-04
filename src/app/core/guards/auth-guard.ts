@@ -1,6 +1,7 @@
-import { CanActivateFn, Router } from '@angular/router';
+import { CanActivateFn, RedirectCommand, Router } from '@angular/router';
 import { inject } from '@angular/core';
 import { AuthService } from '../services/auth/auth-service';
+import { LoginModalService } from '../services/login-modal/login-modal-service';
 
 export const authGuard: CanActivateFn = (route, state) => {
   const authService = inject(AuthService);
@@ -11,6 +12,12 @@ export const authGuard: CanActivateFn = (route, state) => {
   }
 
   return router.parseUrl('/login');
+};
+
+export const loginModalGuard: CanActivateFn = () => {
+  inject(LoginModalService).open();
+  // 'reload' fires NavigationEnd even if we are already on /home (e.g. after sign out).
+  return new RedirectCommand(inject(Router).parseUrl('/home'), { onSameUrlNavigation: 'reload' });
 };
 
 export const adminGuard: CanActivateFn = (route, state) => {

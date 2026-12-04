@@ -1,10 +1,9 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
-import { Login } from './pages/auth/login/login';
 import { Register } from './pages/auth/register/register';
 import { VerifyEmail } from './pages/auth/verify-email/verify-email';
 import { UserProfile } from './pages/auth/user-profile/user-profile';
-import { authGuard, adminGuard } from './core/guards/auth-guard';
+import { authGuard, adminGuard, loginModalGuard } from './core/guards/auth-guard';
 import { RecoverPassword } from './pages/auth/recover-password/recover-password';
 import { VerifyOtp } from './pages/verify-otp/verify-otp';
 import { CreateStation } from './pages/station/create-station/create-station';
@@ -34,8 +33,10 @@ export const routes: Routes = [
         component: Home
     },
     {
+        // Login is shown as a modal; opening /login opens it and returns to home.
         path: 'login',
-        component: Login
+        canActivate: [loginModalGuard],
+        children: []
     },
     {
         path: 'register',

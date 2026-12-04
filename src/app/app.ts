@@ -4,10 +4,11 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter } from 'rxjs';
 import { AuthService } from './core/services/auth/auth-service';
 import { ToastComponent } from './shared/widgets/toast/toast';
+import { Login } from './pages/auth/login/login';
 
 @Component({
   selector: 'app-root',
-  imports: [NgIf, RouterOutlet, RouterLink, RouterLinkActive, ToastComponent],
+  imports: [NgIf, RouterOutlet, RouterLink, RouterLinkActive, ToastComponent, Login],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

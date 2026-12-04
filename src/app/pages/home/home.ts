@@ -1,4 +1,5 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, effect, inject, OnInit, signal, untracked } from '@angular/core';
+import { LoginModalService } from '../../core/services/login-modal/login-modal-service';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth/auth-service';
 import { KeycloakService } from '../../core/services/keycloak/keycloak-service';
@@ -17,6 +18,16 @@ export class Home implements OnInit {
   private toastService = inject(ToastService);
   isLogin = signal<boolean>(false);
   userName = signal<string>('');
+  private loginModal = inject(LoginModalService);
+
+  constructor() {
+    // Logging in through the modal does not recreate this page, so refresh when the modal closes.
+    effect(() => {
+      if (!this.loginModal.isOpen()) {
+        untracked(() => this.loadUserName());
+      }
+    });
+  }
 
   ngOnInit() {
     this.loadUserName();
