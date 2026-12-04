@@ -1,15 +1,42 @@
-.register-page {
-  min-height: 100%;
+/* Modal */
+
+.register-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  padding: 40px 20px;
-  background: #f5f7fb;
+  align-items: center;
+  padding: 20px;
+  background-color: rgba(15, 23, 42, 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close-button:hover {
+  color: #111827;
 }
 
 .register-card {
+  position: relative;
+  box-sizing: border-box;
   width: 100%;
   max-width: 650px;
+  max-height: 100%;
+  overflow-y: auto;
   background: #ffffff;
   border-radius: 16px;
   padding: 32px;
@@ -126,8 +153,8 @@ form {
 
 @media (max-width: 600px) {
 
-  .register-page {
-    padding: 20px 10px;
+  .register-backdrop {
+    padding: 10px;
   }
 
   .register-card {

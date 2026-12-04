@@ -1,9 +1,8 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
-import { Register } from './pages/auth/register/register';
 import { VerifyEmail } from './pages/auth/verify-email/verify-email';
 import { UserProfile } from './pages/auth/user-profile/user-profile';
-import { authGuard, adminGuard, loginModalGuard } from './core/guards/auth-guard';
+import { authGuard, adminGuard, loginModalGuard, registerModalGuard } from './core/guards/auth-guard';
 import { RecoverPassword } from './pages/auth/recover-password/recover-password';
 import { VerifyOtp } from './pages/verify-otp/verify-otp';
 import { CreateStation } from './pages/station/create-station/create-station';
@@ -39,8 +38,10 @@ export const routes: Routes = [
         children: []
     },
     {
+        // Register is also a modal, opened the same way as login.
         path: 'register',
-        component: Register
+        canActivate: [registerModalGuard],
+        children: []
     },
     {
         path: 'verify-email',
