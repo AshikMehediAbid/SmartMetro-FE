@@ -73,7 +73,8 @@
 
 /* Inputs */
 .form-group input[type="tel"],
-.form-group input[type="password"] {
+.form-group input[type="password"],
+.form-group input[type="text"] {
   box-sizing: border-box;
   width: 100%;
   height: 44px;
@@ -87,10 +88,43 @@
 }
 
 .form-group input[type="tel"]:focus,
-.form-group input[type="password"]:focus {
+.form-group input[type="password"]:focus,
+.form-group input[type="text"]:focus {
   outline: none;
   border-color: #4f46e5;
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+/* Show / hide password */
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 2.75rem !important;
+}
+
+/* Hide Edge's built-in reveal button so only our toggle shows */
+.password-field input::-ms-reveal {
+  display: none;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+  padding: 0.25rem 0.35rem;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.toggle-password:hover {
+  color: #111827;
 }
 
 /* Placeholder */

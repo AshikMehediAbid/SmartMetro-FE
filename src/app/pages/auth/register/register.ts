@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth/auth-service';
 import { OtpVerificationType } from '../../../core/enums/OtpVerificationType';
 import { RegisterModalService } from '../../../core/services/register-modal/register-modal-service';
+import { ToastService } from '../../../core/services/toast/toast-service';
 
 @Component({
   selector: 'app-register',
@@ -15,6 +16,7 @@ export class Register {
   authService = inject(AuthService);
   router = inject(Router);
   registerModal = inject(RegisterModalService);
+  private toastService = inject(ToastService);
 
   registerObj = signal<RegisterModel>(emptyRegisterModel());
 
@@ -35,7 +37,8 @@ export class Register {
         this.router.navigate(['/login']);
       },
       error: (error) => {
-        // Handle registration error
+        // Keep the modal open with the entered values so the user can correct them.
+        this.toastService.error(error.error?.message ?? 'Registration failed. Please try again.');
       },
     });
   }

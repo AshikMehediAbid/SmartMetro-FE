@@ -20,14 +20,24 @@
 
         <div class="form-group">
           <label for="passWord">Password</label>
-          <input
-            type="password"
-            id="passWord"
-            name="passWord"
-            [(ngModel)]="loginObj.password"
-            required
-            placeholder="Enter your password"
-          />
+          <div class="password-field">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="passWord"
+              name="passWord"
+              [(ngModel)]="loginObj.password"
+              required
+              placeholder="Enter your password"
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+              (click)="togglePassword()"
+            >
+              <i class="bi" [class.bi-eye]="!showPassword" [class.bi-eye-slash]="showPassword" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
 
         <div class="remember-forgot-row">

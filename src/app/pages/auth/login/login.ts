@@ -23,10 +23,16 @@ export class Login {
 
   isLoading = false;
   errorMessage = '';
+  showPassword = false;
+
+  togglePassword() {
+    this.showPassword = !this.showPassword;
+  }
 
   onClose() {
     this.loginObj = new LoginModel();
     this.errorMessage = '';
+    this.showPassword = false;
     this.loginModal.close();
   }
 
@@ -63,7 +69,7 @@ export class Login {
         }
 
         // Login successful
-        alert(response.message);
+        this.toastService.success(response.message ?? 'Login successful.');
 
         // Save access token
         if (loginData.isEmailVerified) {
