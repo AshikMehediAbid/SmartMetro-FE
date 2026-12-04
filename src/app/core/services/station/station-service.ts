@@ -1,6 +1,7 @@
 import { inject, Service } from '@angular/core';
 import { CreateStationModel } from '../../../pages/station/create-station/create-station';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
+import { SKIP_TOKEN } from '../../interceptors/skip-token';
 import { StationModel } from '../../../pages/station/station-list/station-list';
 
 @Service()
@@ -17,8 +18,10 @@ export class StationService {
     return this.http.put(`${this.baseUrl}/${stationId}`, station);
   }
 
-  getAllStations(orderHint: number) {
-    return this.http.get<StationResponse<StationModel[]>>(`${this.baseUrl}/${orderHint}`);
+  getAllStations(orderHint: number, options: { anonymous?: boolean } = {}) {
+    return this.http.get<StationResponse<StationModel[]>>(`${this.baseUrl}/${orderHint}`, {
+      context: new HttpContext().set(SKIP_TOKEN, options.anonymous ?? false),
+    });
   }
 
   deleteStation(id: number) {

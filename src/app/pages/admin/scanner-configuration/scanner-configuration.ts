@@ -20,7 +20,8 @@ export class ScannerConfiguration {
   configurationMessage = '';
 
   ngOnInit(): void {
-    this.stationService.getAllStations(1).subscribe({
+    // The scanner setup page works without a login.
+    this.stationService.getAllStations(1, { anonymous: true }).subscribe({
       next: (response) => {
         this.stations.set(response.data ?? []);
       },
