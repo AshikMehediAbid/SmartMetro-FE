@@ -59,7 +59,8 @@ export class Home implements OnInit {
       this._authService.clearStorage();
       this.isLogin.set(this._authService.isLoggedIn());
       this.userName.set('');
-      this.router.navigate(['/login']);
+      // 'reload' fires NavigationEnd even though we are already on /home, so the sidebar updates.
+      this.router.navigateByUrl('/home', { onSameUrlNavigation: 'reload' });
     };
 
     try {
