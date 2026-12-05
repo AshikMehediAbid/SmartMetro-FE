@@ -6,10 +6,11 @@ import { AuthService } from './core/services/auth/auth-service';
 import { ToastComponent } from './shared/widgets/toast/toast';
 import { Login } from './pages/auth/login/login';
 import { Register } from './pages/auth/register/register';
+import { Navbar } from './shared/widgets/navbar/navbar';
 
 @Component({
   selector: 'app-root',
-  imports: [NgIf, RouterOutlet, RouterLink, RouterLinkActive, ToastComponent, Login, Register],
+  imports: [NgIf, RouterOutlet, RouterLink, RouterLinkActive, ToastComponent, Login, Register, Navbar],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

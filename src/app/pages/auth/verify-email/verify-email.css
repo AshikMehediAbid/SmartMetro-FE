@@ -1,5 +1,5 @@
 .verify-container {
-  height: 100vh;
+  height: calc(100vh - var(--navbar-height) - 3rem);
   display: flex;
   justify-content: center;
   align-items: center;

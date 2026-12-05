@@ -1,24 +1,4 @@
 <div class="home-page">
-  <nav class="navbar" aria-label="Primary navigation">
-    <a class="brand" routerLink="/home" aria-label="SmartMetro home">
-      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span>Smart<span>Metro</span></span>
-    </a>
-
-    <div class="navbar-actions">
-      @if (!isLogin()) {
-        <button class="btn btn-login" type="button" (click)="onLoginClick()">Sign in</button>
-        <button class="btn btn-register" type="button" (click)="onRegisterClick()">Create account</button>
-      } @else {
-        <button class="profile-link" type="button" (click)="onProfileClick()">
-          <span class="avatar">{{ userName().charAt(0).toUpperCase() }}</span>
-          <span>{{ userName() }}</span>
-        </button>
-        <button class="btn btn-login" type="button" (click)="onLogoutClick()">Sign out</button>
-      }
-    </div>
-  </nav>
-
   <main>
     <section class="hero-section">
       <div class="hero-copy">

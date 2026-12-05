@@ -1,27 +1,5 @@
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid #dce6eb;
-  box-shadow: 0 8px 20px rgba(12, 55, 73, 0.04);
-}
-
-.navbar-brand a {
-  font-weight: 800;
-  font-size: 1.3rem;
-  text-decoration: none;
-  color: #17324d;
-}
-
-.navbar-actions {
-  display: flex;
-  gap: 0.75rem;
-}
-
 .profile-page {
-  min-height: calc(100vh - 72px);
+  min-height: calc(100vh - var(--navbar-height) - 3rem);
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -118,7 +96,6 @@
 
 .edit-btn,
 .update-password-btn,
-.btn-logout,
 .btn-outline {
   border: 0;
   border-radius: 10px;
@@ -138,8 +115,7 @@
 
 .edit-btn:hover,
 .update-password-btn:hover,
-.btn-outline:hover,
-.btn-logout:hover {
+.btn-outline:hover {
   transform: translateY(-1px);
 }
 
@@ -147,13 +123,6 @@
   background: #edf9f8;
   color: #0d5f6b;
   padding: 11px 16px;
-}
-
-.btn-logout {
-  background: #f5f9fa;
-  color: #17324d;
-  border: 1px solid #dfeaf0;
-  padding: 10px 16px;
 }
 
 .loading {
