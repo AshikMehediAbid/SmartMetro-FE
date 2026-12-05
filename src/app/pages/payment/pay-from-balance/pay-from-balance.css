@@ -1,5 +1,5 @@
 .payment-page {
-  min-height: calc(100vh - 80px);
+  min-height: calc(100vh - var(--navbar-height) - 3rem);
   display: flex;
   justify-content: center;
   align-items: flex-start;
