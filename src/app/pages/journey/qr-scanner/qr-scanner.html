@@ -5,11 +5,46 @@
   <div class="scanner-configuration" aria-label="Scanner configuration">
     <span><strong>Station:</strong> {{ selectedStationName }}</span>
     <span><strong>Gate:</strong> {{ selectedGate ?? 'Not selected' }}</span>
+    @if (!isConfiguring) {
+      <button type="button" class="change-button" (click)="openConfiguration()">Change</button>
+    }
   </div>
+
+  @if (isConfiguring) {
+    <div class="configuration-form">
+      <label>
+        Select Station
+        <select [(ngModel)]="draftStationId">
+          <option [ngValue]="null">Choose a station</option>
+          @for (station of stations(); track station.stationId) {
+            <option [ngValue]="station.stationId">{{ station.stationName }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        Select Gate
+        <select [(ngModel)]="draftGate">
+          <option [ngValue]="null">Choose a gate</option>
+          <option [ngValue]="'Entry'">Entry</option>
+          <option [ngValue]="'Exit'">Exit</option>
+        </select>
+      </label>
+
+      @if (configurationError) {
+        <p class="configuration-error" role="alert">{{ configurationError }}</p>
+      }
+
+      <div class="configuration-actions">
+        <button type="button" class="cancel-button" (click)="cancelConfiguration()">Cancel</button>
+        <button type="button" class="apply-button" (click)="applyConfiguration()">Apply</button>
+      </div>
+    </div>
+  }
 
   <zxing-scanner
     [formats]="[BarcodeFormat.QR_CODE]"
-    [enable]="scannerEnabled"
+    [enable]="scannerEnabled && !isConfiguring"
     [timeBetweenScans]="100"
     [videoConstraints]="videoConstraints"
     (scanSuccess)="onScanSuccess($event)"

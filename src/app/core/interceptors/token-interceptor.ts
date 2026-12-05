@@ -4,6 +4,7 @@ import { catchError, EMPTY, from, switchMap, throwError } from 'rxjs';
 import { Router } from '@angular/router';
 import { AuthService } from '../services/auth/auth-service';
 import { KeycloakService } from '../services/keycloak/keycloak-service';
+import { SKIP_TOKEN } from './skip-token';
 
 const refreshTokenPath = '/account/token';
 
@@ -26,7 +27,8 @@ export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
     });
   };
 
-  if (isRefreshRequest) {
+  // Anonymous requests skip token refresh too, so an expired session cannot block or redirect them.
+  if (isRefreshRequest || req.context.get(SKIP_TOKEN)) {
     return next(req);
   }
 
