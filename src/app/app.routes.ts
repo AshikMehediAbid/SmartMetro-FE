@@ -110,6 +110,18 @@ export const routes: Routes = [
         component: RapidPass,
     },
     {
+        path: 'journeys',
+        loadComponent: () =>
+            import('./pages/journey/journey-history/journey-history').then((m) => m.JourneyHistory),
+        canActivate: [authGuard],
+    },
+    {
+        path: 'journeys/:id',
+        loadComponent: () =>
+            import('./pages/journey/journey-detail/journey-detail').then((m) => m.JourneyDetail),
+        canActivate: [authGuard],
+    },
+    {
         path: 'select-scanner',
         component: ScannerConfiguration,
     },

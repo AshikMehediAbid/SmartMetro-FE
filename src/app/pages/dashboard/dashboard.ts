@@ -111,7 +111,7 @@ export class Dashboard implements OnInit {
   }
 
   viewJourneyHistory(): void {
-    this.router.navigate(['/tickets'], { queryParams: { status: TicketStatus.Used } });
+    this.router.navigate(['/journeys']);
   }
 
   openRapidPass(): void {
