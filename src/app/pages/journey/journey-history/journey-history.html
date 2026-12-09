@@ -1,0 +1,167 @@
+<div class="journey-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Your travel activity</p>
+      <h1>My journeys</h1>
+      <p class="page-subtitle">Every trip you have taken, newest first.</p>
+    </div>
+    @if (!loading() && !error()) {
+      <div class="journey-summary">
+        <span class="summary-mark" aria-hidden="true">↗</span>
+        <span>
+          <strong>{{ totalCount() }}</strong>
+          <small>{{ totalCount() === 1 ? 'journey' : 'journeys' }}{{ hasFilters() ? ' found' : '' }}</small>
+        </span>
+      </div>
+    }
+  </header>
+
+  @if (error() !== 'unauthorized') {
+    <section class="filters" aria-label="Filter journeys">
+      <div class="type-filter" role="group" aria-label="Ticket type">
+        @for (option of ticketTypeOptions; track option.label) {
+          <button
+            type="button"
+            class="type-tab"
+            [class.active]="query().ticketType === option.value"
+            [attr.aria-pressed]="query().ticketType === option.value"
+            (click)="selectTicketType(option.value)"
+          >
+            {{ option.label }}
+          </button>
+        }
+      </div>
+
+      <form class="date-filter" (submit)="$event.preventDefault(); applyDates()">
+        <label>
+          <span>From</span>
+          <input
+            type="date"
+            [value]="fromDraft()"
+            [attr.max]="toDraft() || null"
+            [attr.aria-invalid]="rangeInvalid()"
+            (input)="onFromDateInput($event)"
+          />
+        </label>
+        <label>
+          <span>To</span>
+          <input
+            type="date"
+            [value]="toDraft()"
+            [attr.min]="fromDraft() || null"
+            [attr.aria-invalid]="rangeInvalid()"
+            (input)="onToDateInput($event)"
+          />
+        </label>
+        <button type="submit" class="apply-button" [disabled]="rangeInvalid()">Apply</button>
+        @if (hasFilters()) {
+          <button type="button" class="clear-button" (click)="clearFilters()">Clear filters</button>
+        }
+        @if (rangeInvalid()) {
+          <p class="range-error" role="alert">The start date must be on or before the end date.</p>
+        }
+      </form>
+    </section>
+  }
+
+  @if (loading()) {
+    <div class="state-panel" aria-live="polite">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <strong>Loading your journeys</strong>
+      <span>We are fetching your latest trips.</span>
+    </div>
+  } @else if (errorText(); as text) {
+    <div class="state-panel error-panel" role="alert">
+      <strong>{{ text.title }}</strong>
+      <span>{{ text.message }}</span>
+      @switch (error()) {
+        @case ('unauthorized') {
+          <button type="button" class="primary-button" (click)="signIn()">Sign in</button>
+        }
+        @case ('bad-request') {
+          <button type="button" class="primary-button" (click)="clearFilters()">Clear filters</button>
+        }
+        @default {
+          <button type="button" class="primary-button" (click)="retry()">Try again</button>
+        }
+      }
+    </div>
+  } @else if (totalCount() === 0) {
+    <div class="state-panel empty-panel">
+      <span class="empty-icon" aria-hidden="true">↗</span>
+      @if (hasFilters()) {
+        <h2>No journeys match these filters</h2>
+        <p>Try another ticket type or date range.</p>
+        <button type="button" class="secondary-button" (click)="clearFilters()">Clear filters</button>
+      } @else {
+        <h2>No journeys yet</h2>
+        <p>Your trips will appear here after you tap in at a station gate.</p>
+      }
+    </div>
+  } @else if (journeys().length === 0) {
+    <div class="state-panel empty-panel">
+      <h2>No journeys on this page</h2>
+      <p>This page is past the end of your history.</p>
+      <button type="button" class="secondary-button" (click)="goToPage(1)">Go to the first page</button>
+    </div>
+  } @else {
+    <ul class="journey-list">
+      @for (journey of journeys(); track journey.id) {
+        <li>
+          <a
+            class="journey-card"
+            [class.open]="journey.isOpen"
+            [routerLink]="['/journeys', journey.id]"
+            [state]="{ fromJourneyList: true }"
+          >
+            <div class="card-top">
+              <span class="journey-date">{{ journey.startAt | date: 'EEE, d MMM y · h:mm a' }}</span>
+              <span class="badges">
+                <span class="badge type-badge" [class.rapid]="journey.ticketType === 'RapidPass'">{{
+                  journey.ticketTypeLabel
+                }}</span>
+                <span class="badge status-badge" [class]="journey.statusTone">{{ journey.statusLabel }}</span>
+              </span>
+            </div>
+            <div class="card-body">
+              <div class="route">
+                <span class="station">{{ journey.fromName }}</span>
+                <span class="route-arrow" aria-hidden="true">→</span>
+                <span class="station" [class.placeholder]="journey.toIsPlaceholder">{{ journey.toName }}</span>
+              </div>
+              <span class="fare" [class.pending]="journey.fare === null">
+                @if (journey.fare === null) {
+                  Pending
+                } @else {
+                  ৳{{ journey.fare | number: '1.0-0' }}
+                }
+              </span>
+            </div>
+          </a>
+        </li>
+      }
+    </ul>
+
+    @if (totalPages() > 1) {
+      <nav class="pager" aria-label="Journey pages">
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="query().page <= 1"
+          (click)="goToPage(query().page - 1)"
+        >
+          ← Newer
+        </button>
+        <span>Page {{ query().page }} of {{ totalPages() }}</span>
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="query().page >= totalPages()"
+          (click)="goToPage(query().page + 1)"
+        >
+          Older →
+        </button>
+      </nav>
+    }
+  }
+</div>

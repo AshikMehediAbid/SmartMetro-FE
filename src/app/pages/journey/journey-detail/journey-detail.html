@@ -1,0 +1,91 @@
+<div class="journey-detail-page">
+  <button type="button" class="back-button" (click)="backToList()">← All journeys</button>
+
+  @if (loading()) {
+    <div class="state-panel" aria-live="polite">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <strong>Loading journey</strong>
+    </div>
+  } @else if (errorText(); as text) {
+    <div class="state-panel" [class.error-panel]="error() !== 'not-found'" role="alert">
+      <h1>{{ text.title }}</h1>
+      <p>{{ text.message }}</p>
+      @switch (error()) {
+        @case ('not-found') {
+          <button type="button" class="primary-button" (click)="backToList()">See all journeys</button>
+        }
+        @case ('unauthorized') {
+          <button type="button" class="primary-button" (click)="signIn()">Sign in</button>
+        }
+        @default {
+          <button type="button" class="primary-button" (click)="retry()">Try again</button>
+        }
+      }
+    </div>
+  } @else if (journey(); as journey) {
+    <article class="journey-card" [class.open]="journey.isOpen">
+      <header class="card-header">
+        <div>
+          <p class="eyebrow">Journey #{{ journey.id }}</p>
+          <h1 class="route">
+            <span>{{ journey.fromName }}</span>
+            <span class="route-arrow" aria-hidden="true">→</span>
+            <span [class.placeholder]="journey.toIsPlaceholder">{{ journey.toName }}</span>
+          </h1>
+        </div>
+        <span class="badges">
+          <span class="badge type-badge" [class.rapid]="journey.ticketType === 'RapidPass'">{{
+            journey.ticketTypeLabel
+          }}</span>
+          <span class="badge status-badge" [class]="journey.statusTone">{{ journey.statusLabel }}</span>
+        </span>
+      </header>
+
+      @if (journey.isOpen) {
+        <p class="open-note">
+          You have tapped in but not tapped out yet.
+          @if (journey.fare === null) {
+            Your RapidPass fare is charged when you exit.
+          }
+        </p>
+      }
+
+      <dl class="details">
+        <div>
+          <dt>Fare</dt>
+          <dd class="fare" [class.pending]="journey.fare === null">
+            @if (journey.fare === null) {
+              Pending
+            } @else {
+              ৳{{ journey.fare | number: '1.0-0' }}
+            }
+          </dd>
+        </div>
+        <div>
+          <dt>Tapped in</dt>
+          <dd>{{ journey.startAt | date: 'EEE, d MMM y, h:mm a' }}</dd>
+        </div>
+        <div>
+          <dt>Tapped out</dt>
+          <dd>
+            @if (journey.endAt) {
+              {{ journey.endAt | date: 'EEE, d MMM y, h:mm a' }}
+            } @else {
+              <span class="muted">Not yet</span>
+            }
+          </dd>
+        </div>
+        @if (duration(); as duration) {
+          <div>
+            <dt>Duration</dt>
+            <dd>{{ duration }}</dd>
+          </div>
+        }
+        <div class="reference">
+          <dt>{{ journey.referenceLabel }}</dt>
+          <dd><code>{{ journey.reference ?? '—' }}</code></dd>
+        </div>
+      </dl>
+    </article>
+  }
+</div>
