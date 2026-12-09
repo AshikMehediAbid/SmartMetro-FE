@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { TicketResponse } from '../../../core/models/classes/TicketResponse';
 import { TicketService } from '../../../core/services/ticket/ticket-service';
@@ -9,7 +9,7 @@ import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-ticket',
-  imports: [FormsModule, DatePipe],
+  imports: [FormsModule, DatePipe, RouterLink],
   templateUrl: './ticket.html',
   styleUrl: './ticket.css',
 })

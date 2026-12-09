@@ -1,14 +1,16 @@
 import { Component, inject, signal } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
-import { filter } from 'rxjs';
+import { catchError, filter, map, of, Subject, switchMap } from 'rxjs';
 import { AuthService } from '../../../core/services/auth/auth-service';
 import { KeycloakService } from '../../../core/services/keycloak/keycloak-service';
 import { ToastService } from '../../../core/services/toast/toast-service';
+import { WalletService } from '../../../core/services/Wallet/wallet-service';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink],
+  imports: [RouterLink, DecimalPipe],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
@@ -17,11 +19,30 @@ export class Navbar {
   private readonly authService = inject(AuthService);
   private readonly keycloakService = inject(KeycloakService);
   private readonly toastService = inject(ToastService);
+  private readonly walletService = inject(WalletService);
+  private readonly balanceRefresh$ = new Subject<boolean>();
 
   readonly isLogin = signal(false);
   readonly userName = signal('');
+  /** Wallet balance in taka, or null while unknown (signed out, loading or failed). */
+  readonly balance = signal<number | null>(null);
 
   constructor() {
+    // switchMap drops an older balance request when a newer navigation asks again.
+    this.balanceRefresh$
+      .pipe(
+        switchMap((loggedIn) =>
+          loggedIn
+            ? this.walletService.getBalance().pipe(
+                map((balance) => (Number.isFinite(Number(balance)) ? Number(balance) : null)),
+                catchError(() => of(null)),
+              )
+            : of(null),
+        ),
+        takeUntilDestroyed(),
+      )
+      .subscribe((balance) => this.balance.set(balance));
+
     this.loadUser();
 
     // Login and sign out both end with a navigation, so this keeps the navbar current.
@@ -80,6 +101,8 @@ export class Navbar {
   private loadUser(): void {
     const loggedIn = this.authService.isLoggedIn();
     this.isLogin.set(loggedIn);
+    // A top-up or a payment ends with a navigation, so this keeps the balance current too.
+    this.balanceRefresh$.next(loggedIn);
 
     if (!loggedIn) {
       this.userName.set('');

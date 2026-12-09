@@ -7,7 +7,8 @@
 .app-layout {
   flex: 1;
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  /* The first column follows the sidebar's own width, so it also shrinks when collapsed. */
+  grid-template-columns: auto minmax(0, 1fr);
 }
 
 .app-layout.logged-out {
@@ -15,6 +16,21 @@
 }
 
 .sidebar {
+  /* The navbar is --navbar-height tall plus a 1px bottom border. */
+  --sidebar-top: calc(var(--navbar-height) + 1px);
+
+  /* Stays in place under the sticky navbar; a long menu scrolls inside the sidebar. */
+  position: sticky;
+  top: var(--sidebar-top);
+  align-self: start;
+  height: calc(100vh - var(--sidebar-top));
+  height: calc(100dvh - var(--sidebar-top));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  /* 18% of the screen width, never narrower than 220px or wider than 340px. */
+  width: clamp(220px, 18vw, 340px);
+
   background: #f8f9fb;
   padding: 1.5rem 1rem;
   border-right: 1px solid #e5e5e5;

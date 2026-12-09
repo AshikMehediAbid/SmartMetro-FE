@@ -16,6 +16,39 @@
 			<span>{{ errorMessage() }}</span>
 			<button type="button" class="retry-button" (click)="loadRapidPassQr()">Try again</button>
 		</div>
+	} @else if (lowBalance()) {
+		<div class="qr-panel locked-panel">
+			<div class="qr-frame locked-frame">
+				<!-- A decorative pattern, not the real QR: it cannot be un-blurred into a working code. -->
+				<svg
+					class="qr-placeholder"
+					[attr.viewBox]="'0 0 ' + placeholderSize + ' ' + placeholderSize"
+					shape-rendering="crispEdges"
+					aria-hidden="true"
+				>
+					@for (cell of placeholderCells; track $index) {
+						<rect [attr.x]="cell.x" [attr.y]="cell.y" width="1" height="1" />
+					}
+					@for (finder of placeholderFinders; track $index) {
+						<rect class="finder-ring" [attr.x]="finder.x + 0.5" [attr.y]="finder.y + 0.5" width="6" height="6" />
+						<rect [attr.x]="finder.x + 2" [attr.y]="finder.y + 2" width="3" height="3" />
+					}
+				</svg>
+				<div class="locked-badge">
+					<i class="bi bi-lock-fill" aria-hidden="true"></i>
+					<span>QR locked</span>
+				</div>
+			</div>
+			<div class="qr-caption">
+				<strong>Your wallet balance is low</strong>
+				<span>
+					You need at least ৳{{ minimumBalance }} in your wallet to tap in with RapidPass.
+					Your balance is ৳{{ balance() | number: '1.2-2' }}.
+				</span>
+				<a class="recharge-button" routerLink="/payment-option" [state]="rechargeState">Recharge wallet</a>
+				<button type="button" class="text-button" (click)="loadRapidPassQr()">I have recharged, check again</button>
+			</div>
+		</div>
 	} @else if (qrCode(); as code) {
 		<div class="qr-panel">
 			<div class="qr-frame">

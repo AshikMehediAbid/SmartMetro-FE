@@ -13,7 +13,8 @@
         <a routerLink="/home" routerLinkActive="active">Home</a>
         <!-- <a routerLink="/user-profile" routerLinkActive="active">Profile</a> -->
         <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
-        <a routerLink="/distance&fare" routerLinkActive="active">Station Distance & Fare</a>
+        <a routerLink="/journeys" routerLinkActive="active">My Journeys</a>
+        <a routerLink="/distance&fare" routerLinkActive="active">Check Fare</a>
         @if (isAdmin()) {
           <a routerLink="/stations" routerLinkActive="active">Station Management</a>
 
@@ -21,12 +22,13 @@
 
           <a routerLink="/select-scanner" routerLinkActive="active">Select Scanner</a>
         }
-        @else {
-          <a routerLink="/ticket-purchase" routerLinkActive="active">Purchase Ticket</a>
-        }
+        
+        <a routerLink="/ticket-purchase" routerLinkActive="active">Buy Ticket</a>
+        
         <a routerLink="/tickets" routerLinkActive="active">My QR Tickets</a>
         <a routerLink="/rapid-pass" routerLinkActive="active">My Rapid Pass QR</a>
         
+
       </nav>
     </aside>
   }

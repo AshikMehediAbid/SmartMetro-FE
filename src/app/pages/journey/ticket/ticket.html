@@ -1,7 +1,10 @@
 <div class="ticket-page">
   <div class="page-header">
     <div><p class="eyebrow">Your travel wallet</p><h1>My tickets</h1><p class="page-subtitle">Keep every journey ready in one place.</p></div>
-    <div class="ticket-summary"><span class="summary-mark" aria-hidden="true">▣</span><span><strong>{{ tickets().length }}</strong><small>{{ getStatusText(selectedStatus()) }} tickets</small></span></div>
+    <div class="header-actions">
+      <a class="buy-ticket-button" routerLink="/ticket-purchase"><span aria-hidden="true">＋</span> Buy ticket</a>
+      <div class="ticket-summary"><span class="summary-mark" aria-hidden="true">▣</span><span><strong>{{ tickets().length }}</strong><small>{{ getStatusText(selectedStatus()) }} tickets</small></span></div>
+    </div>
   </div>
 
   <nav class="status-filter" aria-label="Ticket status">

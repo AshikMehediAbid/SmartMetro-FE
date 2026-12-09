@@ -3,6 +3,10 @@
   --line: #dbe7e9;
   --teal: #087f84;
   --deep-teal: #075965;
+  /* Stays at the top while the page scrolls. Below dialogs (z-index 10+) so they still cover it. */
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: block;
   border-bottom: 1px solid var(--line);
   background: #f6faf8;
@@ -44,11 +48,13 @@
 .btn-register { background: var(--deep-teal); color: #fff; }
 .btn-register:hover { background: #064954; }
 .profile-link { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border: 1px solid var(--line); border-radius: 24px; background: #fff; color: var(--ink); font-size: .83rem; font-weight: 750; }
+.profile-block { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.wallet-balance { color: var(--teal); font-size: .72rem; font-weight: 750; line-height: 1; white-space: nowrap; }
 .avatar { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 50%; background: #d6efed; color: var(--deep-teal); }
 
 @media (max-width: 520px) {
   .navbar-actions { gap: 6px; }
   .btn { padding: 9px 10px; }
   .btn-register { display: none; }
-  .profile-link span:last-child { display: none; }
+  .profile-name { display: none; }
 }

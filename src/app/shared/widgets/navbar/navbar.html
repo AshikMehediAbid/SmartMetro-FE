@@ -9,10 +9,15 @@
       <button class="btn btn-login" type="button" (click)="onLoginClick()">Sign in</button>
       <button class="btn btn-register" type="button" (click)="onRegisterClick()">Create account</button>
     } @else {
-      <button class="profile-link" type="button" (click)="onProfileClick()">
-        <span class="avatar">{{ userName().charAt(0).toUpperCase() }}</span>
-        <span>{{ userName() }}</span>
-      </button>
+      <div class="profile-block">
+        <button class="profile-link" type="button" (click)="onProfileClick()">
+          <span class="avatar">{{ userName().charAt(0).toUpperCase() }}</span>
+          <span class="profile-name">{{ userName() }}</span>
+        </button>
+        @if (balance() !== null) {
+          <span class="wallet-balance">Wallet Balance ৳{{ balance() | number: '1.2-2' }}</span>
+        }
+      </div>
       <button class="btn btn-login" type="button" (click)="onLogoutClick()">Sign out</button>
     }
   </div>

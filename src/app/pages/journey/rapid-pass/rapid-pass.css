@@ -11,4 +11,12 @@
 .qr-caption { display: grid; justify-items: center; gap: 7px; }.qr-caption strong { font-size: 1rem; }.qr-caption span, .state-panel span { color: #71848c; font-size: .84rem; }
 .refresh-button { margin-top: 8px; padding: 10px 16px; border: 0; border-radius: 5px; background: #075965; color: #fff; cursor: pointer; font: inherit; font-size: .8rem; font-weight: 800; }.refresh-button:hover { background: #05434c; }.refresh-button:disabled { cursor: wait; opacity: .65; }
 .state-panel { display: grid; justify-items: center; gap: 10px; padding: 62px 20px; text-align: center; }.error-panel { align-items: center; border-color: #f1d4ce; background: #fff8f6; }.error-panel strong { color: #a95746; }.retry-button { margin-top: 6px; padding: 10px 16px; border: 0; border-radius: 5px; background: #075965; color: #fff; cursor: pointer; font: inherit; font-size: .8rem; font-weight: 800; }.loading-spinner { width: 28px; height: 28px; border: 3px solid #d7e9e7; border-top-color: #087f84; border-radius: 50%; animation: spin .8s linear infinite; }
+.locked-frame { position: relative; overflow: hidden; user-select: none; }
+.qr-placeholder { display: block; width: 100%; height: 100%; padding: 6%; background: #fff; fill: #143247; filter: blur(5px); opacity: .5; }
+.qr-placeholder .finder-ring { fill: none; stroke: #143247; stroke-width: 1; }
+.locked-badge { position: absolute; top: 50%; left: 50%; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid #f1d4ce; border-radius: 24px; background: #fff; box-shadow: 0 6px 16px rgba(20, 50, 71, .12); color: #a95746; font-size: .85rem; font-weight: 800; transform: translate(-50%, -50%); white-space: nowrap; }
+.locked-panel .qr-caption strong { color: #a95746; }
+.locked-panel .qr-caption span { max-width: 420px; }
+.recharge-button { display: inline-block; margin-top: 8px; padding: 11px 18px; border-radius: 5px; background: #075965; color: #fff; font-size: .85rem; font-weight: 800; text-decoration: none; }.recharge-button:hover { background: #05434c; color: #fff; }
+.text-button { padding: 4px; border: 0; background: none; color: #075965; cursor: pointer; font: inherit; font-size: .8rem; font-weight: 700; text-decoration: underline; }
 @keyframes spin { to { transform: rotate(360deg); } }
