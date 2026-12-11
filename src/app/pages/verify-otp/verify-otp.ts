@@ -64,6 +64,7 @@ export class VerifyOtp {
     });
   }
 
+  
   afterSuccessfulVerificationNavigateTo() {
     switch (this.verificationType) {
       case 'password_recovery':
