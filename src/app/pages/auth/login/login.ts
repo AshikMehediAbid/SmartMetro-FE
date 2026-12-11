@@ -3,7 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth/auth-service';
 import { Router } from '@angular/router';
 import { OtpVerificationType } from '../../../core/enums/OtpVerificationType';
-import { KeycloakService } from '../../../core/services/keycloak/keycloak-service';
+// Keycloak disabled for now.
+// import { KeycloakService } from '../../../core/services/keycloak/keycloak-service';
 import { ToastService } from '../../../core/services/toast/toast-service';
 import { LoginModalService } from '../../../core/services/login-modal/login-modal-service';
 
@@ -17,7 +18,7 @@ export class Login {
   loginObj: LoginModel = new LoginModel();
   _authService = inject(AuthService);
   router = inject(Router);
-  keycloakService = inject(KeycloakService);
+  // keycloakService = inject(KeycloakService);
   private toastService = inject(ToastService);
   loginModal = inject(LoginModalService);
 
@@ -101,9 +102,10 @@ export class Login {
     this.router.navigate(['/recover-password']);
   }
 
-  async onKeycloakLogin() {
-    await this.keycloakService.login();
-  }
+  // Keycloak disabled for now.
+  // async onKeycloakLogin() {
+  //   await this.keycloakService.login();
+  // }
 }
 
 export class LoginModel {
