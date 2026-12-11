@@ -1,21 +1,22 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 
 @Service()
 export class WalletService {
      private http = inject(HttpClient);
      
-     private baseUrl = 'https://localhost:7246/api';
+     private baseUrl = environment.API_BASE_URL;
 
   getBalance() {
     return this.http.get<number>(
-      `${this.baseUrl}/wallet/balance`
+      `${this.baseUrl}wallet/balance`
     );
   }
 
    purchaseTicket(request: PurchaseTicketRequest) {
     return this.http.post(
-      `${this.baseUrl}/payment`,
+      `${this.baseUrl}payment`,
       request
     );
   }

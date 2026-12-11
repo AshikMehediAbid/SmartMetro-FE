@@ -1,5 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 import { TicketStatus } from '../../enums/TicketStatus';
 import { Observable } from 'rxjs';
 import { TicketResponse } from '../../models/classes/TicketResponse';
@@ -9,7 +10,7 @@ import { map } from 'rxjs/operators';
 export class TicketService {
     private http = inject(HttpClient);
 
-  private baseUrl = 'https://localhost:7246/api/tickets';
+  private baseUrl = `${environment.API_BASE_URL}tickets`;
   
   getUserTickets(ticketStatus: TicketStatus = TicketStatus.Fresh){
     const params = new HttpParams().set(
@@ -41,7 +42,7 @@ export class TicketService {
 
   sendScannedQrData(qrCode: string, stationId: number, gate: 'Entry' | 'Exit') {
     return this.http.post<ScannerResponse | string>(
-      `https://localhost:7246/api/scanner/qr-data`, 
+      `${environment.API_BASE_URL}scanner/qr-data`, 
       { qrCode, stationId, gate }
     );
   }
