@@ -1,5 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 import { ApiResponse, LoginModel, LoginResponse } from '../../../pages/auth/login/login';
 import { ChangePasswordModel } from '../../../pages/auth/user-profile/user-profile';
 import { RegisterModel } from '../../../pages/auth/register/register';
@@ -20,13 +21,14 @@ type AuthProvider = 'app' | 'keycloak';
 export class AuthService {
   http = inject(HttpClient);
 
+  private readonly baseUrl = `${environment.API_BASE_URL}account`;
   private readonly appTokenKey = 'accessToken';
   private readonly keycloakTokenKey = 'keycloakAccessToken';
   private readonly authProviderKey = 'authProvider';
 
   userRegister(registerObject: RegisterModel) {
     return this.http.post<ApiResponse<any>>(
-      'https://localhost:7246/api/account/register',
+      `${this.baseUrl}/register`,
       registerObject,
       { withCredentials: true },
     );
@@ -34,7 +36,7 @@ export class AuthService {
 
   userLogin(loginObject: LoginModel) {
     return this.http.post<ApiResponse<LoginResponse>>(
-      'https://localhost:7246/api/account/login',
+      `${this.baseUrl}/login`,
       loginObject,
       { withCredentials: true },
     );
@@ -42,7 +44,7 @@ export class AuthService {
 
   userLogout() {
     return this.http.post<ApiResponse<any>>(
-      'https://localhost:7246/api/account/logout',
+      `${this.baseUrl}/logout`,
       {},
       { withCredentials: true },
     );
@@ -50,7 +52,7 @@ export class AuthService {
 
   changePassword(changePasswordObj: ChangePasswordModel) {
     return this.http.post<ApiResponse<any>>(
-      'https://localhost:7246/api/account/change-password',
+      `${this.baseUrl}/change-password`,
       changePasswordObj,
       { withCredentials: true },
     );
@@ -60,7 +62,7 @@ export class AuthService {
     //const params = new HttpParams()
     //.set('email', email)
     //.set('otp', otp);
-    return this.http.get<ApiResponse<any>>('https://localhost:7246/api/account/verifyemail', {
+    return this.http.get<ApiResponse<any>>(`${this.baseUrl}/verifyemail`, {
       params: {
         email,
         otp,
@@ -74,13 +76,13 @@ export class AuthService {
     //.set('otp', otp);
 
     return this.http.post<ApiResponse<any>>(
-      'https://localhost:7246/api/account/verify-otp',
+      `${this.baseUrl}/verify-otp`,
       otpVerificationObj,
     );
   }
   getNewAccessToken() {
     return this.http.post<ApiResponse<{ accessToken: string }>>(
-      'https://localhost:7246/api/account/token',
+      `${this.baseUrl}/token`,
       {},
       { withCredentials: true },
     );
@@ -247,7 +249,7 @@ export class AuthService {
     const token = accessToken ?? this.getAccessToken();
 
     return this.http.post<ApiResponse<any>>(
-      'https://localhost:7246/api/account/keycloak-user',
+      `${this.baseUrl}/keycloak-user`,
       userProfile,
       {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -257,20 +259,20 @@ export class AuthService {
   }
 
   getUserProfile(email: string) {
-    return this.http.get<ApiResponse<any>>('https://localhost:7246/api/account/user-profile', {
+    return this.http.get<ApiResponse<any>>(`${this.baseUrl}/user-profile`, {
       params: { email },
     });
   }
 
   recoverPassword(email: string) {
-    return this.http.get<ApiResponse<any>>('https://localhost:7246/api/account/recover-password', {
+    return this.http.get<ApiResponse<any>>(`${this.baseUrl}/recover-password`, {
       params: { email },
     });
   }
 
   resendOtp(reqObj: OtpVerificationModel) {
     return this.http.post<ApiResponse<any>>(
-      'https://localhost:7246/api/account/resend-otp',
+      `${this.baseUrl}/resend-otp`,
       reqObj,
     );
   }

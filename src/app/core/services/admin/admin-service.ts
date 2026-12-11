@@ -1,4 +1,5 @@
 import { inject, Service } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 import { SettingsModel } from '../../../pages/admin/settings/settings';
 import { HttpClient } from '@angular/common/http';
 
@@ -6,7 +7,7 @@ import { HttpClient } from '@angular/common/http';
 export class AdminService {
   private http = inject(HttpClient);
 
-  private readonly baseUrl = 'https://localhost:7246/api/admin';
+  private readonly baseUrl = `${environment.API_BASE_URL}admin`;
 
   getSettings() {
     return this.http.get<SettingsResponse>(`${this.baseUrl}/settings`);

@@ -1,4 +1,5 @@
 import { inject, Service } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 import { CreateStationModel } from '../../../pages/station/create-station/create-station';
 import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { SKIP_TOKEN } from '../../interceptors/skip-token';
@@ -8,7 +9,7 @@ import { StationModel } from '../../../pages/station/station-list/station-list';
 export class StationService {
   http = inject(HttpClient);
 
-  private baseUrl = 'https://localhost:7246/api/station';
+  private baseUrl = `${environment.API_BASE_URL}station`;
 
   createStation(station: CreateStationModel) {
     return this.http.post(`${this.baseUrl}/create`, station);
