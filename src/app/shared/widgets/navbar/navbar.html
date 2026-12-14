@@ -1,4 +1,17 @@
-<nav class="navbar" [class.signed-in]="isLogin()" aria-label="Primary navigation">
+<nav class="navbar" aria-label="Primary navigation">
+  @if (isLogin()) {
+    <button
+      class="menu-button"
+      type="button"
+      aria-controls="app-sidebar"
+      [class.open]="menuOpen()"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+      (click)="menuToggle.emit()"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  }
   <a class="brand" routerLink="/home" aria-label="SmartMetro home">
     <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
     <span class="brand-name">Smart<span>Metro</span></span>

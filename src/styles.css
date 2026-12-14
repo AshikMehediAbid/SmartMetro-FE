@@ -4,8 +4,18 @@
   --navbar-height: 72px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   :root {
     --navbar-height: 60px;
+  }
+
+  /* A right swipe opens the sidebar, so the browser must not also treat it as "go back". */
+  html {
+    overscroll-behavior-x: none;
+  }
+
+  /* Keeps the page still while the sidebar covers it. */
+  body:has(.sidebar.mobile-open) {
+    overflow: hidden;
   }
 }
