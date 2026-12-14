@@ -1,5 +1,5 @@
 .profile-page {
-  min-height: calc(100vh - var(--navbar-height) - 3rem);
+  min-height: calc(100vh - var(--navbar-height) - 2 * var(--content-padding));
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -217,7 +217,7 @@
 
 @media (max-width: 600px) {
   .profile-page {
-    padding: 22px 12px 34px;
+    padding: 22px var(--page-gutter) 34px;
   }
 
   .profile-card {
