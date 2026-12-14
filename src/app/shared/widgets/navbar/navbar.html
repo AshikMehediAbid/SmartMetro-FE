@@ -1,7 +1,7 @@
-<nav class="navbar" aria-label="Primary navigation">
+<nav class="navbar" [class.signed-in]="isLogin()" aria-label="Primary navigation">
   <a class="brand" routerLink="/home" aria-label="SmartMetro home">
     <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span>Smart<span>Metro</span></span>
+    <span class="brand-name">Smart<span>Metro</span></span>
   </a>
 
   <div class="navbar-actions">
@@ -10,15 +10,23 @@
       <button class="btn btn-register" type="button" (click)="onRegisterClick()">Create account</button>
     } @else {
       <div class="profile-block">
-        <button class="profile-link" type="button" (click)="onProfileClick()">
+        <button
+          class="profile-link"
+          type="button"
+          [attr.aria-label]="'Profile: ' + userName()"
+          (click)="onProfileClick()"
+        >
           <span class="avatar">{{ userName().charAt(0).toUpperCase() }}</span>
           <span class="profile-name">{{ userName() }}</span>
         </button>
         @if (balance() !== null) {
-          <span class="wallet-balance">Wallet Balance ৳{{ balance() | number: '1.2-2' }}</span>
+          <span class="wallet-balance"><span class="wallet-label">Wallet Balance </span>৳{{ balance() | number: '1.2-2' }}</span>
         }
       </div>
-      <button class="btn btn-login" type="button" (click)="onLogoutClick()">Sign out</button>
+      <button class="btn btn-login btn-logout" type="button" aria-label="Sign out" (click)="onLogoutClick()">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span class="logout-label">Sign out</span>
+      </button>
     }
   </div>
 </nav>
