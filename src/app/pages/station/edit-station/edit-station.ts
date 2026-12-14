@@ -1,13 +1,15 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StationModel } from '../station-list/station-list';
 import { StationService, StationUpdateModel } from '../../../core/services/station/station-service';
 import { ToastService } from '../../../core/services/toast/toast-service';
+import { SelectMenu } from '../../../shared/widgets/select-menu/select-menu';
+import { SelectOption } from '../../../shared/widgets/select-menu/select-options';
 
 @Component({
   selector: 'app-edit-station',
-  imports: [FormsModule],
+  imports: [FormsModule, SelectMenu],
   templateUrl: './edit-station.html',
   styleUrl: './edit-station.css',
 })
@@ -23,6 +25,15 @@ export class EditStation {
   readonly isSaving = signal(false);
   readonly errorMessage = signal('');
   readonly station = signal<StationUpdateModel>(this.emptyStation());
+  readonly insertAfterOptions = computed<SelectOption<number>[]>(() => [
+    { value: 0, label: 'At the beginning' },
+    ...this.stations()
+      .filter((item) => item.stationId !== this.stationId())
+      .map((item) => ({
+        value: item.stationOrder,
+        label: `${item.stationOrder} - ${item.stationName}`,
+      })),
+  ]);
 
   ngOnInit(): void {
     const stationId = Number(this.route.snapshot.paramMap.get('stationId'));

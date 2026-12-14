@@ -20,22 +20,13 @@
                 From Station <span class="text-danger">*</span>
               </label>
 
-              <select
-                id="fromStation"
-                class="form-select"
+              <app-select-menu
+                inputId="fromStation"
+                placeholder="Select From Station"
+                [options]="stationOptions()"
                 [(ngModel)]="selectedFromStationId"
                 (ngModelChange)="onFromStationChange()"
-              >
-                <option [ngValue]="null">
-                  Select From Station
-                </option>
-
-                @for (station of stations(); track station.stationId) {
-                  <option [ngValue]="station.stationId">
-                    {{ station.stationName }}
-                  </option>
-                }
-              </select>
+              />
             </div>
 
             <!-- To Station -->
@@ -45,22 +36,12 @@
                 <span class="text-muted fw-normal">(Optional)</span>
               </label>
 
-              <select
-                id="toStation"
-                class="form-select"
+              <app-select-menu
+                inputId="toStation"
+                [options]="toStationOptions"
                 [(ngModel)]="selectedToStationId"
                 [disabled]="selectedFromStationId === null"
-              >
-                <option [ngValue]="null">
-                  All / Any Station
-                </option>
-
-                @for (station of toStations; track station.stationId) {
-                  <option [ngValue]="station.stationId">
-                    {{ station.stationName }}
-                  </option>
-                }
-              </select>
+              />
 
               @if (selectedFromStationId === null) {
                 <div class="form-text">

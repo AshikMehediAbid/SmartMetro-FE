@@ -1,13 +1,15 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { StationModel } from '../../station/station-list/station-list';
 import { StationService } from '../../../core/services/station/station-service';
 import { FormsModule } from '@angular/forms';
 import { DecimalPipe } from '@angular/common';
 import { Router } from '@angular/router';
+import { SelectMenu } from '../../../shared/widgets/select-menu/select-menu';
+import { SelectOption, toStationOptions } from '../../../shared/widgets/select-menu/select-options';
 
 @Component({
   selector: 'app-purchase-ticket',
-  imports: [FormsModule, DecimalPipe],
+  imports: [FormsModule, DecimalPipe, SelectMenu],
   templateUrl: './purchase-ticket.html',
   styleUrl: './purchase-ticket.css',
 })
@@ -17,6 +19,7 @@ export class PurchaseTicket {
   stationService = inject(StationService);
 
   stations = signal<StationModel[]>([]);
+  stationOptions = computed(() => toStationOptions(this.stations()));
   fareResults = signal<StationFareResponse[]>([]);
 
   selectedFromStationId: number | null = null;
@@ -42,12 +45,8 @@ export class PurchaseTicket {
     });
   }
 
-  get toStations(): StationModel[] {
-    if (this.selectedFromStationId === null) {
-      return this.stations();
-    }
-
-    return this.stations().filter((station) => station.stationId !== this.selectedFromStationId);
+  get toStationOptions(): SelectOption[] {
+    return this.stationOptions().filter((option) => option.value !== this.selectedFromStationId);
   }
 
   onFromStationChange(): void {

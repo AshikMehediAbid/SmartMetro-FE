@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ZXingScannerModule } from '@zxing/ngx-scanner';
@@ -7,10 +7,12 @@ import { finalize } from 'rxjs';
 import { StationService } from '../../../core/services/station/station-service';
 import { TicketService } from '../../../core/services/ticket/ticket-service';
 import { StationModel } from '../../station/station-list/station-list';
+import { SelectMenu } from '../../../shared/widgets/select-menu/select-menu';
+import { GATE_OPTIONS, toStationOptions } from '../../../shared/widgets/select-menu/select-options';
 
 @Component({
   selector: 'app-qr-scanner',
-  imports: [FormsModule, ZXingScannerModule],
+  imports: [FormsModule, ZXingScannerModule, SelectMenu],
   templateUrl: './qr-scanner.html',
   styleUrl: './qr-scanner.css',
 })
@@ -31,6 +33,8 @@ export class QrScanner {
   selectedGate: 'Entry' | 'Exit' | null = null;
 
   stations = signal<StationModel[]>([]);
+  stationOptions = computed(() => toStationOptions(this.stations()));
+  readonly gateOptions = GATE_OPTIONS;
   isConfiguring = false;
   draftStationId: number | null = null;
   draftGate: 'Entry' | 'Exit' | null = null;

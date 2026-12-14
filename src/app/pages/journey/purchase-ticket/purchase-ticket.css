@@ -66,45 +66,6 @@
   color: #dc3545;
 }
 
-.input-wrapper {
-  position: relative;
-}
-
-.input-icon {
-  position: absolute;
-  top: 50%;
-  left: 14px;
-  color: #6b7d8b;
-  font-size: 1rem;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-.station-select {
-  min-height: 48px;
-  padding-left: 42px;
-  color: #17324d;
-  border: 1px solid #d8e4ea;
-  border-radius: 10px;
-  background: #fff;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.station-select:hover {
-  border-color: #b9c9d3;
-}
-
-.station-select:focus {
-  border-color: #0a7f8c;
-  box-shadow: 0 0 0 4px rgba(10, 127, 140, 0.08);
-}
-
-.station-select:disabled {
-  background: #f5f7f9;
-  color: #9ca7b4;
-  cursor: not-allowed;
-}
-
 .form-help {
   margin-top: 7px;
   color: #6b7d8b;
@@ -307,18 +268,6 @@
   margin-top: 24px;
 }
 
-.btn-payment-option {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.9rem 1rem;
-  background: #f7fafb;
-  border: 1px solid #dfeaf0;
-  color: #17324d;
-  font-weight: 700;
-}
-
 .payment-options {
   margin-top: 14px;
   display: grid;
@@ -508,42 +457,129 @@
    Payment Option Toggle
 ================================ */
 
+/* Solid until a method is chosen, because the ticket cannot be bought without one. */
 .btn-payment-option {
+  /* Bootstrap's pressed state would otherwise turn the text dark. */
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-border-color: transparent;
+
   width: 100%;
 
-  min-height: 48px;
+  min-height: 64px;
 
   display: flex;
   align-items: center;
+  gap: 14px;
 
-  padding: 0 16px;
+  padding: 10px 16px;
 
-  color: #5a89b8;
-  background: #ffffff;
+  color: #ffffff;
+  background: linear-gradient(135deg, #087480, #0e5d6d);
 
-  border: 1px solid #d8dde4;
-  border-radius: 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
 
-  font-size: 0.9rem;
-  font-weight: 600;
+  box-shadow: 0 12px 24px rgba(8, 116, 128, 0.28);
 
   text-align: left;
 
   transition:
     border-color 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .btn-payment-option:hover {
-  border-color: #0d6efd;
-  background: #e2ecf8;
+  color: #ffffff;
+
+  box-shadow: 0 14px 28px rgba(8, 116, 128, 0.38);
+
+  transform: translateY(-1px);
 }
 
-.btn-payment-option:focus {
-  border-color: #0d6efd;
+.btn-payment-option:focus-visible {
+  box-shadow: 0 0 0 4px rgba(8, 116, 128, 0.3);
+}
 
-  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+.payment-step-icon {
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  background: rgba(255, 255, 255, 0.18);
+
+  border-radius: 10px;
+
+  font-size: 1.15rem;
+}
+
+.payment-step-text {
+  min-width: 0;
+
+  display: grid;
+  gap: 2px;
+}
+
+.payment-step-text strong {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.payment-step-text small {
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+/* Done: steps back so that Buy Ticket stands out. */
+.btn-payment-option.chosen {
+  --bs-btn-active-color: #17324d;
+  --bs-btn-active-border-color: #0a7f8c;
+
+  color: #17324d;
+  background: #eef8f8;
+
+  border-color: #0a7f8c;
+
+  box-shadow: none;
+}
+
+.btn-payment-option.chosen:focus-visible {
+  box-shadow: 0 0 0 4px rgba(8, 116, 128, 0.2);
+}
+
+.btn-payment-option.chosen .payment-step-icon {
+  color: #ffffff;
+  background: #0a7f8c;
+}
+
+.btn-payment-option.chosen small {
+  color: #52677a;
+}
+
+/* Tighter on phones, so the text stays on one line each. */
+@media (max-width: 575.98px) {
+  .btn-payment-option {
+    gap: 10px;
+
+    padding: 10px 12px;
+  }
+
+  .payment-step-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .payment-step-text strong {
+    font-size: 0.9rem;
+  }
+
+  .payment-step-text small {
+    font-size: 0.73rem;
+  }
 }
 
 

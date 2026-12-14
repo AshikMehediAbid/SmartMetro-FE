@@ -72,21 +72,14 @@
             <div class="mb-3">
               <label for="insertAfter" class="form-label"> Insert After </label>
 
-              <select
-                id="insertAfter"
+              <app-select-menu
+                inputId="insertAfter"
                 name="insertAfter"
-                class="form-select"
+                [options]="insertAfterOptions()"
                 [(ngModel)]="selectedInsertAfter"
                 (ngModelChange)="onInsertAfterChange()"
                 required
-              >
-                <option [ngValue]="0">At the beginning</option>
-                @for (station of stations(); track station.stationId) {
-                  <option [ngValue]="station.stationOrder">
-                    {{ station.stationOrder }} - {{ station.stationName }}
-                  </option>
-                }
-              </select>
+              />
 
               <div class="form-text">
                 Choose where to insert the new station in the existing station order.

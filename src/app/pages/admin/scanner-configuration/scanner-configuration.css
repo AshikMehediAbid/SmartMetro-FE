@@ -18,21 +18,14 @@
 	gap: 18px;
 }
 
-.configuration-form label {
+.configuration-form .field {
 	display: grid;
 	gap: 7px;
-	color: #263746;
-	font-weight: 600;
 }
 
-.configuration-form select {
-	width: 100%;
-	padding: 11px 12px;
-	border: 1px solid #b9c5cf;
-	border-radius: 6px;
-	background: #fff;
-	color: #1d2b36;
-	font: inherit;
+.configuration-form label {
+	color: #263746;
+	font-weight: 600;
 }
 
 .configuration-form button {

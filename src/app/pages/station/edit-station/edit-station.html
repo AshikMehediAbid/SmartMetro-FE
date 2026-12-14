@@ -45,14 +45,12 @@
 
 							<div class="mb-3">
 								<label for="insertAfter" class="form-label">Insert After</label>
-								<select id="insertAfter" name="insertAfter" class="form-select" [(ngModel)]="station().insertAfter">
-									<option [ngValue]="0">At the beginning</option>
-									@for (item of stations(); track item.stationId) {
-										@if (item.stationId !== station().stationId) {
-											<option [ngValue]="item.stationOrder">{{ item.stationOrder }} - {{ item.stationName }}</option>
-										}
-									}
-								</select>
+								<app-select-menu
+									inputId="insertAfter"
+									name="insertAfter"
+									[options]="insertAfterOptions()"
+									[(ngModel)]="station().insertAfter"
+								/>
 							</div>
 
 							<div class="row">

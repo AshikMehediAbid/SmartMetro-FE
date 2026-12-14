@@ -55,10 +55,10 @@ export class Swipe {
     (dx > 0 ? this.swipeRight : this.swipeLeft).emit();
   }
 
-  /** True when a sideways drag here already means something: text editing, a dialog, a zoomed page or a scrolled table. */
+  /** True when a sideways drag here already means something: text editing, an open dropdown, a dialog, a zoomed page or a scrolled table. */
   private belongsToSomethingElse(target: Element): boolean {
     if (
-      target.closest('input, textarea, select') ||
+      target.closest('input, textarea, select, [popover]') ||
       document.querySelector('[aria-modal="true"]') ||
       (window.visualViewport?.scale ?? 1) > 1.01
     ) {
