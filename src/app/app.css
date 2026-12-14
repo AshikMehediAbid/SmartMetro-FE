@@ -69,6 +69,10 @@
   gap: 0.75rem;
 }
 
+.sidebar.collapsed nav {
+  display: none;
+}
+
 .sidebar a {
   color: #333;
   text-decoration: none;
@@ -85,4 +89,59 @@
 .content {
   min-width: 0;
   padding: 1.5rem;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* Small screens: the sidebar slides over the page, opened from the navbar. Same breakpoint as navbar.css. */
+@media (max-width: 768px) {
+  .app-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar,
+  .sidebar.collapsed {
+    /* Below the navbar (z-index 5), so the X stays reachable. */
+    position: fixed;
+    left: 0;
+    z-index: 4;
+    width: min(280px, 80vw);
+    padding: 1rem;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 220ms ease, visibility 220ms;
+  }
+
+  .sidebar.mobile-open {
+    transform: none;
+    visibility: visible;
+    box-shadow: 8px 0 24px rgba(9, 33, 40, 0.16);
+  }
+
+  .sidebar-header {
+    display: none;
+  }
+
+  .sidebar nav,
+  .sidebar.collapsed nav {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: calc(var(--navbar-height) + 1px) 0 0;
+    z-index: 3;
+    display: block;
+    background: rgba(12, 39, 48, 0.45);
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar.collapsed {
+    transition: none;
+  }
 }

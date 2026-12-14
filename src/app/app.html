@@ -1,15 +1,30 @@
-<app-navbar />
+<app-navbar [menuOpen]="mobileMenuOpen()" (menuToggle)="toggleMobileMenu()" />
 
-<div class="app-layout" [class.logged-out]="!isLoggedIn()">
+<div
+  class="app-layout"
+  appSwipe
+  [class.logged-out]="!isLoggedIn()"
+  (swipeRight)="onSwipeRight()"
+  (swipeLeft)="closeMobileMenu()"
+>
   @if (isLoggedIn()) {
-    <aside class="sidebar" [class.collapsed]="!sidebarOpened()">
+    @if (mobileMenuOpen()) {
+      <div class="sidebar-backdrop" aria-hidden="true" (click)="closeMobileMenu()"></div>
+    }
+    <aside
+      id="app-sidebar"
+      class="sidebar"
+      [class.collapsed]="!sidebarOpened()"
+      [class.mobile-open]="mobileMenuOpen()"
+    >
       <div class="sidebar-header">
         <h2 *ngIf="sidebarOpened()"></h2>
         <button class="menu-toggle" type="button" (click)="toggleSidebar()">
           {{ sidebarOpened() ? '☰' : 'Menu' }}
         </button>
       </div>
-      <nav *ngIf="sidebarOpened()">
+      <!-- Covers a tap on the current page's link, which does not trigger a navigation. -->
+      <nav aria-label="Main menu" (click)="closeMobileMenu()">
         <a routerLink="/home" routerLinkActive="active">Home</a>
         <!-- <a routerLink="/user-profile" routerLinkActive="active">Profile</a> -->
         <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>

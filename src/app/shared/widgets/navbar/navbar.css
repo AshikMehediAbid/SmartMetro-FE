@@ -55,13 +55,29 @@
 .profile-name { overflow: hidden; max-width: 180px; text-overflow: ellipsis; white-space: nowrap; }
 .wallet-balance { color: var(--teal); font-size: .72rem; font-weight: 750; line-height: 1; white-space: nowrap; }
 .btn-logout .bi { display: none; }
+
+/* Opens the sidebar on small screens: three lines that turn into an X. */
+.menu-button { position: relative; display: none; flex-shrink: 0; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+.menu-button span { position: absolute; top: 19px; left: 9px; width: 22px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 200ms ease, opacity 200ms ease; }
+.menu-button span:nth-child(1) { transform: translateY(-7px); }
+.menu-button span:nth-child(3) { transform: translateY(7px); }
+.menu-button.open span:nth-child(1) { transform: rotate(45deg); }
+.menu-button.open span:nth-child(2) { opacity: 0; }
+.menu-button.open span:nth-child(3) { transform: rotate(-45deg); }
+.menu-button:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+
 .avatar { display: grid; flex-shrink: 0; width: 29px; height: 29px; place-items: center; border-radius: 50%; background: #d6efed; color: var(--deep-teal); }
 
-@media (max-width: 600px) {
-  .navbar { gap: 12px; padding: 0 16px; }
-  .brand { gap: 8px; font-size: 1.15rem; }
-  .navbar-actions { gap: 8px; }
-  .btn-register, .profile-name, .wallet-label, .logout-label { display: none; }
+/* Same breakpoint as the sidebar drawer in app.css. */
+@media (max-width: 768px) {
+  .navbar { gap: 8px; padding: 0 12px; }
+  .menu-button { display: block; margin: 0 -4px; }
+
+  /* When the name does not fit beside the balance it wraps and is clipped, leaving only the logo mark. */
+  .brand { flex: 0 1 auto; flex-wrap: wrap; min-width: 29px; height: 28px; overflow: hidden; padding: 0 4px; gap: 4px 8px; font-size: 1.05rem; line-height: 28px; }
+  .brand-mark { height: 28px; padding-bottom: 2px; }
+  .navbar-actions { flex-shrink: 0; gap: 8px; margin-left: auto; }
+  .profile-name, .wallet-label, .logout-label { display: none; }
 
   /* Avatar and balance become one pill; the profile button's ::after makes all of it tappable. */
   .profile-block { position: relative; flex-direction: row; align-items: center; gap: 6px; height: 40px; padding: 0 4px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
@@ -75,7 +91,12 @@
   .btn-logout .bi { display: block; line-height: 1; }
 }
 
-/* Very narrow phones: the logo mark alone leaves room for the balance. */
-@media (max-width: 350px) {
-  .signed-in .brand-name { display: none; }
+@media (max-width: 520px) {
+  .btn-register { display: none; }
+}
+
+/* Small phones: tighter, so the name still fits beside a typical balance. */
+@media (max-width: 380px) {
+  .navbar, .navbar-actions { gap: 6px; }
+  .brand { column-gap: 6px; font-size: .95rem; }
 }

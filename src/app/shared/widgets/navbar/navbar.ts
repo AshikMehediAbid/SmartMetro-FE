@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
@@ -21,6 +21,10 @@ export class Navbar {
   private readonly toastService = inject(ToastService);
   private readonly walletService = inject(WalletService);
   private readonly balanceRefresh$ = new Subject<boolean>();
+
+  /** Whether the sidebar is open on small screens; the app shell owns this state. */
+  readonly menuOpen = input(false);
+  readonly menuToggle = output<void>();
 
   readonly isLogin = signal(false);
   readonly userName = signal('');
