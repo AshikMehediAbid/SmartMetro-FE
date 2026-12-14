@@ -1,12 +1,14 @@
-import { Component, inject, OnDestroy, signal } from '@angular/core';
+import { Component, computed, inject, OnDestroy, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { StationService } from '../../../core/services/station/station-service';
 import { Router } from '@angular/router';
 import { StationModel } from '../station-list/station-list';
+import { SelectMenu } from '../../../shared/widgets/select-menu/select-menu';
+import { SelectOption } from '../../../shared/widgets/select-menu/select-options';
 
 @Component({
   selector: 'app-create-station',
-  imports: [FormsModule],
+  imports: [FormsModule, SelectMenu],
   templateUrl: './create-station.html',
   styleUrl: './create-station.css',
 })
@@ -26,6 +28,13 @@ export class CreateStation implements OnDestroy {
   });
 
   stations = signal<StationModel[]>([]);
+  readonly insertAfterOptions = computed<SelectOption<number>[]>(() => [
+    { value: 0, label: 'At the beginning' },
+    ...this.stations().map((item) => ({
+      value: item.stationOrder,
+      label: `${item.stationOrder} - ${item.stationName}`,
+    })),
+  ]);
   selectedInsertAfter = 0;
 
   ngOnInit(): void {

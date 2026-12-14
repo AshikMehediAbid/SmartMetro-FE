@@ -26,48 +26,28 @@
                   <span class="required">*</span>
                 </label>
 
-                <div class="input-wrapper">
-                  <i class="bi bi-geo-alt input-icon"></i>
-
-                  <select
-                    id="fromStation"
-                    class="form-select station-select"
-                    [(ngModel)]="selectedFromStationId"
-                    (ngModelChange)="onFromStationChange()"
-                  >
-                    <option [ngValue]="null">Select starting point</option>
-
-                    @for (station of stations(); track station.stationId) {
-                      <option [ngValue]="station.stationId">
-                        {{ station.stationName }}
-                      </option>
-                    }
-                  </select>
-                </div>
+                <app-select-menu
+                  inputId="fromStation"
+                  icon="bi-geo-alt"
+                  placeholder="Select starting point"
+                  [options]="stationOptions()"
+                  [(ngModel)]="selectedFromStationId"
+                  (ngModelChange)="onFromStationChange()"
+                />
               </div>
 
               <!-- To Station -->
               <div class="col-md-6">
                 <label for="toStation" class="form-label"> To Station </label>
 
-                <div class="input-wrapper">
-                  <i class="bi bi-geo input-icon"></i>
-
-                  <select
-                    id="toStation"
-                    class="form-select station-select"
-                    [(ngModel)]="selectedToStationId"
-                    [disabled]="selectedFromStationId === null"
-                  >
-                    <option [ngValue]="null">Select destination</option>
-
-                    @for (station of toStations; track station.stationId) {
-                      <option [ngValue]="station.stationId">
-                        {{ station.stationName }}
-                      </option>
-                    }
-                  </select>
-                </div>
+                <app-select-menu
+                  inputId="toStation"
+                  icon="bi-geo"
+                  placeholder="Select destination"
+                  [options]="toStationOptions"
+                  [(ngModel)]="selectedToStationId"
+                  [disabled]="selectedFromStationId === null"
+                />
 
                 @if (selectedFromStationId === null) {
                   <div class="form-help">
@@ -187,22 +167,37 @@
                     <button
                       type="button"
                       class="btn btn-payment-option"
+                      [class.chosen]="selectedPaymentMethod !== null"
+                      [attr.aria-expanded]="showPaymentOptions"
                       (click)="onPaymentOptionClick()"
                     >
-                      <i class="bi bi-credit-card me-2"></i>
+                      <span class="payment-step-icon" aria-hidden="true">
+                        <i
+                          class="bi"
+                          [class.bi-credit-card]="selectedPaymentMethod === null"
+                          [class.bi-check-lg]="selectedPaymentMethod !== null"
+                        ></i>
+                      </span>
 
-                      <span>
-                        @if (selectedPaymentMethod === 'balance') {
-                          Pay from Account Balance
-                        } @else if (selectedPaymentMethod === 'online') {
-                          Online Payment
+                      <span class="payment-step-text">
+                        @if (selectedPaymentMethod === null) {
+                          <strong>Select Payment Option</strong>
+                          <small>Required to buy your ticket</small>
                         } @else {
-                          Select Payment Option
+                          <strong>
+                            {{
+                              selectedPaymentMethod === 'balance'
+                                ? 'Pay from Account Balance'
+                                : 'Online Payment'
+                            }}
+                          </strong>
+                          <small>Change payment option</small>
                         }
                       </span>
 
                       <i
                         class="bi ms-auto"
+                        aria-hidden="true"
                         [class.bi-chevron-down]="!showPaymentOptions"
                         [class.bi-chevron-up]="showPaymentOptions"
                       ></i>

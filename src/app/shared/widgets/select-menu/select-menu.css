@@ -1,0 +1,71 @@
+:host {
+  --ink: #17324d;
+  --muted: #6b7d8b;
+  --line: #d8e4ea;
+  --teal: #0a7f8c;
+  display: block;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.trigger:hover { border-color: #b9c9d3; }
+.trigger:focus-visible, .trigger.open { border-color: var(--teal); outline: none; box-shadow: 0 0 0 4px rgba(10, 127, 140, .12); }
+.trigger:disabled { background: #f5f7f9; color: #9ca7b4; cursor: not-allowed; }
+.trigger-icon { color: var(--muted); }
+.trigger-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trigger-label.no-value { color: var(--muted); }
+.trigger:disabled .trigger-label { color: inherit; }
+.chevron { color: var(--muted); font-size: .8rem; transition: transform 200ms ease; }
+.trigger.open .chevron { transform: rotate(180deg); }
+
+/* Position, width and max-height are set from select-menu.ts. */
+.panel {
+  position: fixed;
+  inset: auto;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 16px 36px rgba(15, 52, 79, .18);
+}
+
+.search { display: flex; flex-shrink: 0; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid #edf2f5; color: var(--muted); }
+/* iOS zooms the page when a focused field is smaller than 16px. */
+.search input { flex: 1; min-width: 0; height: 46px; padding: 0; border: 0; outline: none; background: transparent; color: var(--ink); font: inherit; font-size: 16px; }
+
+.options { flex: 1; min-height: 0; margin: 0; padding: 6px; overflow-y: auto; overscroll-behavior-y: contain; list-style: none; }
+.options:empty { display: none; }
+.options li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.options li.active { background: #eef6f7; }
+.options li.selected { color: var(--teal); font-weight: 700; }
+.empty { margin: 0; padding: 16px 14px; color: var(--muted); }
+
+@media (hover: hover) {
+  .options li:hover { background: #eef6f7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger, .chevron { transition: none; }
+}

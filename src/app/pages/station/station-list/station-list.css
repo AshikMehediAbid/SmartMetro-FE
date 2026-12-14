@@ -85,7 +85,7 @@
 
 @media (max-width: 768px) {
   .container-fluid {
-    padding: 20px 12px !important;
+    padding: 20px var(--page-gutter) !important;
   }
 
   .table {

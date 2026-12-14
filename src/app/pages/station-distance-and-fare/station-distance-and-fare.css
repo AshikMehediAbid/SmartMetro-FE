@@ -41,27 +41,10 @@
   text-transform: uppercase;
 }
 
-.form-select,
 .btn {
   min-height: 48px;
   border-radius: 10px;
   font: inherit;
-}
-
-.form-select {
-  border: 1px solid #d8e4ea;
-  background: #fff;
-  color: #17324d;
-  box-shadow: none;
-}
-
-.form-select:focus {
-  border-color: #0c7f8c;
-  box-shadow: 0 0 0 4px rgba(12, 127, 140, 0.08);
-}
-
-.btn {
-  min-height: 48px;
   padding-left: 20px;
   padding-right: 20px;
   border: 0;

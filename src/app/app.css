@@ -88,7 +88,7 @@
 
 .content {
   min-width: 0;
-  padding: 1.5rem;
+  padding: var(--content-padding);
 }
 
 .sidebar-backdrop {

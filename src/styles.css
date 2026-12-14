@@ -2,11 +2,22 @@
 
 :root {
   --navbar-height: 72px;
+  /* Space the app shell puts around every page. */
+  --content-padding: 1.5rem;
+  /* Space between a page's content and the screen edge on small screens. */
+  --page-gutter: 16px;
 }
 
 @media (max-width: 768px) {
   :root {
     --navbar-height: 60px;
+    /* Pages bring their own gutter here, so that their backgrounds reach the screen edge. */
+    --content-padding: 0px;
+  }
+
+  .container,
+  .container-fluid {
+    --bs-gutter-x: calc(var(--page-gutter) * 2);
   }
 
   /* A right swipe opens the sidebar, so the browser must not also treat it as "go back". */

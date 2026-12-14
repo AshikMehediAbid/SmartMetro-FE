@@ -1,12 +1,14 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { StationService } from '../../../core/services/station/station-service';
 import { StationModel } from '../../station/station-list/station-list';
+import { SelectMenu } from '../../../shared/widgets/select-menu/select-menu';
+import { GATE_OPTIONS, toStationOptions } from '../../../shared/widgets/select-menu/select-options';
 
 @Component({
   selector: 'app-scanner-configuration',
-  imports: [FormsModule],
+  imports: [FormsModule, SelectMenu],
   templateUrl: './scanner-configuration.html',
   styleUrl: './scanner-configuration.css',
 })
@@ -15,6 +17,8 @@ export class ScannerConfiguration {
   private readonly stationService = inject(StationService);
 
   stations = signal<StationModel[]>([]);
+  stationOptions = computed(() => toStationOptions(this.stations()));
+  readonly gateOptions = GATE_OPTIONS;
   selectedStationId: number | null = null;
   selectedGate: 'Entry' | 'Exit' | null = null;
   configurationMessage = '';

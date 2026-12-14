@@ -12,24 +12,25 @@
 
   @if (isConfiguring) {
     <div class="configuration-form">
-      <label>
-        Select Station
-        <select [(ngModel)]="draftStationId">
-          <option [ngValue]="null">Choose a station</option>
-          @for (station of stations(); track station.stationId) {
-            <option [ngValue]="station.stationId">{{ station.stationName }}</option>
-          }
-        </select>
-      </label>
+      <div class="field">
+        <label for="station">Select Station</label>
+        <app-select-menu
+          inputId="station"
+          placeholder="Choose a station"
+          [options]="stationOptions()"
+          [(ngModel)]="draftStationId"
+        />
+      </div>
 
-      <label>
-        Select Gate
-        <select [(ngModel)]="draftGate">
-          <option [ngValue]="null">Choose a gate</option>
-          <option [ngValue]="'Entry'">Entry</option>
-          <option [ngValue]="'Exit'">Exit</option>
-        </select>
-      </label>
+      <div class="field">
+        <label for="gate">Select Gate</label>
+        <app-select-menu
+          inputId="gate"
+          placeholder="Choose a gate"
+          [options]="gateOptions"
+          [(ngModel)]="draftGate"
+        />
+      </div>
 
       @if (configurationError) {
         <p class="configuration-error" role="alert">{{ configurationError }}</p>

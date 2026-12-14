@@ -1,5 +1,5 @@
 .verify-container {
-  min-height: calc(100vh - var(--navbar-height) - 3rem);
+  min-height: calc(100vh - var(--navbar-height) - 2 * var(--content-padding));
   display: flex;
   justify-content: center;
   align-items: center;
@@ -127,11 +127,11 @@
 /* Mobile */
 @media (max-width: 480px) {
   .verify-container {
-    padding: 15px;
+    padding: var(--page-gutter);
   }
 
   .verify-card {
-    padding: 30px 22px;
+    padding: 30px 20px;
     border-radius: 12px;
   }
 
