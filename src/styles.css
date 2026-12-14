@@ -3,3 +3,9 @@
 :root {
   --navbar-height: 72px;
 }
+
+@media (max-width: 600px) {
+  :root {
+    --navbar-height: 60px;
+  }
+}
