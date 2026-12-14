@@ -18,8 +18,7 @@
   /* Bootstrap's own .navbar wraps, which pushes the actions below the bar on small screens. */
   flex-wrap: nowrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 14px;
   height: var(--navbar-height);
   padding: 0 clamp(20px, 3vw, 40px);
 }
@@ -43,7 +42,7 @@
 .brand-mark span:nth-child(2) { height: 20px; }
 .brand-mark span:nth-child(3) { height: 25px; background: #e16e4d; }
 
-.navbar-actions { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.navbar-actions { display: flex; align-items: center; gap: 10px; min-width: 0; margin-left: auto; }
 .btn, .profile-link { font: inherit; cursor: pointer; }
 .btn { padding: 10px 16px; border: 1px solid transparent; border-radius: 5px; font-size: .83rem; font-weight: 750; white-space: nowrap; }
 .btn-login { border-color: var(--line); background: transparent; color: var(--ink); }
@@ -56,14 +55,12 @@
 .wallet-balance { color: var(--teal); font-size: .72rem; font-weight: 750; line-height: 1; white-space: nowrap; }
 .btn-logout .bi { display: none; }
 
-/* Opens the sidebar on small screens: three lines that turn into an X. */
-.menu-button { position: relative; display: none; flex-shrink: 0; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+/* Shows and hides the sidebar. The margin lines the icon up with the navbar padding. */
+.menu-button { position: relative; flex-shrink: 0; width: 40px; height: 40px; margin-left: -9px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
 .menu-button span { position: absolute; top: 19px; left: 9px; width: 22px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 200ms ease, opacity 200ms ease; }
 .menu-button span:nth-child(1) { transform: translateY(-7px); }
 .menu-button span:nth-child(3) { transform: translateY(7px); }
-.menu-button.open span:nth-child(1) { transform: rotate(45deg); }
-.menu-button.open span:nth-child(2) { opacity: 0; }
-.menu-button.open span:nth-child(3) { transform: rotate(-45deg); }
+.menu-button:hover { background: #e6f0f0; }
 .menu-button:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
 
 .avatar { display: grid; flex-shrink: 0; width: 29px; height: 29px; place-items: center; border-radius: 50%; background: #d6efed; color: var(--deep-teal); }
@@ -71,12 +68,17 @@
 /* Same breakpoint as the sidebar drawer in app.css. */
 @media (max-width: 768px) {
   .navbar { gap: 8px; padding: 0 12px; }
-  .menu-button { display: block; margin: 0 -4px; }
+  .menu-button { margin: 0 -4px; }
+  .menu-button:hover { background: transparent; }
+  /* The sidebar covers the page here, so the lines turn into an X to close it. */
+  .menu-button.open span:nth-child(1) { transform: rotate(45deg); }
+  .menu-button.open span:nth-child(2) { opacity: 0; }
+  .menu-button.open span:nth-child(3) { transform: rotate(-45deg); }
 
   /* When the name does not fit beside the balance it wraps and is clipped, leaving only the logo mark. */
   .brand { flex: 0 1 auto; flex-wrap: wrap; min-width: 29px; height: 28px; overflow: hidden; padding: 0 4px; gap: 4px 8px; font-size: 1.05rem; line-height: 28px; }
   .brand-mark { height: 28px; padding-bottom: 2px; }
-  .navbar-actions { flex-shrink: 0; gap: 8px; margin-left: auto; }
+  .navbar-actions { flex-shrink: 0; gap: 8px; }
   .profile-name, .wallet-label, .logout-label { display: none; }
 
   /* Avatar and balance become one pill; the profile button's ::after makes all of it tappable. */

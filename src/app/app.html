@@ -1,4 +1,4 @@
-<app-navbar [menuOpen]="mobileMenuOpen()" (menuToggle)="toggleMobileMenu()" />
+<app-navbar [menuOpen]="menuOpen()" (menuToggle)="toggleMenu()" />
 
 <div
   class="app-layout"
@@ -17,12 +17,6 @@
       [class.collapsed]="!sidebarOpened()"
       [class.mobile-open]="mobileMenuOpen()"
     >
-      <div class="sidebar-header">
-        <h2 *ngIf="sidebarOpened()"></h2>
-        <button class="menu-toggle" type="button" (click)="toggleSidebar()">
-          {{ sidebarOpened() ? '☰' : 'Menu' }}
-        </button>
-      </div>
       <!-- Covers a tap on the current page's link, which does not trigger a navigation. -->
       <nav aria-label="Main menu" (click)="closeMobileMenu()">
         <a routerLink="/home" routerLinkActive="active">Home</a>

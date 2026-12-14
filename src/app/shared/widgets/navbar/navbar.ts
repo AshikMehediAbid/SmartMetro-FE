@@ -22,7 +22,7 @@ export class Navbar {
   private readonly walletService = inject(WalletService);
   private readonly balanceRefresh$ = new Subject<boolean>();
 
-  /** Whether the sidebar is open on small screens; the app shell owns this state. */
+  /** Whether the sidebar is open; the app shell owns this state. */
   readonly menuOpen = input(false);
   readonly menuToggle = output<void>();
 

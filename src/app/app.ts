@@ -1,5 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
-import { NgIf } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { AuthService } from './core/services/auth/auth-service';
@@ -11,17 +10,24 @@ import { Swipe } from './shared/directives/swipe';
 
 @Component({
   selector: 'app-root',
-  imports: [NgIf, RouterOutlet, RouterLink, RouterLinkActive, ToastComponent, Login, Register, Navbar, Swipe],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ToastComponent, Login, Register, Navbar, Swipe],
   templateUrl: './app.html',
   styleUrl: './app.css',
   host: { '(document:keydown.escape)': 'closeMobileMenu()' },
 })
 export class App {
   protected readonly title = signal('SmartMetro-FE');
-  /** Desktop only: full sidebar or collapsed strip. */
+  /** Desktop only: the sidebar sits beside the page, or is hidden. */
   protected sidebarOpened = signal(true);
   /** Small screens only: the sidebar slides over the page. */
   protected mobileMenuOpen = signal(false);
+
+  /** Same breakpoint as app.css. */
+  private readonly smallScreenQuery = window.matchMedia?.('(max-width: 768px)');
+  private readonly smallScreen = signal(this.smallScreenQuery?.matches ?? false);
+  protected readonly menuOpen = computed(() =>
+    this.smallScreen() ? this.mobileMenuOpen() : this.sidebarOpened(),
+  );
 
   private authService = inject(AuthService);
   protected router = inject(Router);
@@ -31,6 +37,11 @@ export class App {
 
   ngOnInit(): void {
     this.updateUserState();
+
+    this.smallScreenQuery?.addEventListener('change', (event) => {
+      this.smallScreen.set(event.matches);
+      this.closeMobileMenu();
+    });
 
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => {
       this.updateUserState();
@@ -44,12 +55,9 @@ export class App {
     this.isAdmin.set(this.authService.isAdmin());
   }
 
-  protected toggleSidebar(): void {
-    this.sidebarOpened.update((opened) => !opened);
-  }
-
-  protected toggleMobileMenu(): void {
-    this.mobileMenuOpen.update((opened) => !opened);
+  protected toggleMenu(): void {
+    const menu = this.smallScreen() ? this.mobileMenuOpen : this.sidebarOpened;
+    menu.update((opened) => !opened);
   }
 
   protected closeMobileMenu(): void {
@@ -57,8 +65,7 @@ export class App {
   }
 
   protected onSwipeRight(): void {
-    // Wider touch screens always show the sidebar. Same breakpoint as app.css.
-    if (this.isLoggedIn() && window.matchMedia('(max-width: 768px)').matches) {
+    if (this.isLoggedIn() && this.smallScreen()) {
       this.mobileMenuOpen.set(true);
     }
   }
