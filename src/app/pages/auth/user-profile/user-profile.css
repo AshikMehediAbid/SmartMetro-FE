@@ -113,8 +113,13 @@
   box-shadow: 0 12px 22px rgba(8, 127, 140, 0.2);
 }
 
+.update-password-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .edit-btn:hover,
-.update-password-btn:hover,
+.update-password-btn:hover:not(:disabled),
 .btn-outline:hover {
   transform: translateY(-1px);
 }
@@ -205,6 +210,55 @@
   box-shadow: 0 0 0 3px rgba(11, 127, 139, 0.1);
 }
 
+.form-control.invalid,
+.form-control.invalid:focus {
+  border-color: #dc3545;
+}
+
+.form-control.invalid:focus {
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.12);
+}
+
+/* Show / hide password */
+.password-field {
+  position: relative;
+}
+
+.password-field .form-control {
+  padding-right: 2.75rem;
+}
+
+/* Hide Edge's built-in reveal button so only our toggle shows */
+.password-field input::-ms-reveal {
+  display: none;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+  padding: 0.25rem 0.35rem;
+  border: none;
+  background: transparent;
+  color: #6b7d8b;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.toggle-password:hover {
+  color: #17324d;
+}
+
+/* Lines up with the input, in the last column of .form-group. */
+.field-error {
+  grid-column: -2 / -1;
+  margin: -10px 0 0;
+  color: #dc3545;
+  font-size: 0.85rem;
+}
+
 .form-control::placeholder {
   color: #9aa9b3;
 }
@@ -250,6 +304,10 @@
   .form-group {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+
+  .field-error {
+    margin-top: 0;
   }
 }
 
