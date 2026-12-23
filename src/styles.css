@@ -8,6 +8,16 @@
   --page-gutter: 16px;
 }
 
+/* Keeps the page still while a dialog is open, wherever the pointer is. */
+body:has([aria-modal="true"]) {
+  overflow: hidden;
+}
+
+/* Leaves the scrollbar's space in place, so that the page does not jump sideways. */
+html:has([aria-modal="true"]) {
+  scrollbar-gutter: stable;
+}
+
 @media (max-width: 768px) {
   :root {
     --navbar-height: 60px;
