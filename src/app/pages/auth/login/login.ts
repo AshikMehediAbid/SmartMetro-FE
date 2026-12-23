@@ -6,6 +6,7 @@ import { OtpVerificationType } from '../../../core/enums/OtpVerificationType';
 // Keycloak disabled for now.
 // import { KeycloakService } from '../../../core/services/keycloak/keycloak-service';
 import { ToastService } from '../../../core/services/toast/toast-service';
+import { PHONE_NUMBER_PATTERN, phoneNumberError } from '../../../shared/validators/phone-number';
 import { LoginModalService } from '../../../core/services/login-modal/login-modal-service';
 
 @Component({
@@ -21,6 +22,9 @@ export class Login {
   // keycloakService = inject(KeycloakService);
   private toastService = inject(ToastService);
   loginModal = inject(LoginModalService);
+
+  readonly phonePattern = PHONE_NUMBER_PATTERN;
+  readonly phoneNumberError = phoneNumberError;
 
   isLoading = false;
   errorMessage = '';

@@ -7,15 +7,24 @@
         <h2 id="login-dialog-title">Login</h2>
 
         <div class="form-group">
+          @let phoneError = phoneNumberError(loginObj.phoneNumber, !!phone.touched);
           <label for="phoneNumber">Phone Number</label>
           <input
             type="tel"
             id="phoneNumber"
             name="phoneNumber"
+            inputmode="numeric"
+            [pattern]="phonePattern"
+            #phone="ngModel"
             [(ngModel)]="loginObj.phoneNumber"
             required
             placeholder="01XXXXXXXXX"
+            [class.invalid]="phoneError"
+            [attr.aria-invalid]="!!phoneError"
           />
+          @if (phoneError) {
+            <p class="field-error" role="alert">{{ phoneError }}</p>
+          }
         </div>
 
         <div class="form-group">
@@ -53,7 +62,7 @@
           <a class="forgot-password" (click)="onRecoveryPasswordClick()"> Forget Password? </a>
         </div>
 
-        <button type="button" class="btn btn-success btn-sm" (click)="onLogin()">Login</button>
+        <button type="button" class="btn btn-success btn-sm" [disabled]="phone.hasError('pattern')" (click)="onLogin()">Login</button>
         <br />
         <p class="auth-switch">Don't have an account? <a (click)="onRegisterClick()">Register</a></p>
 

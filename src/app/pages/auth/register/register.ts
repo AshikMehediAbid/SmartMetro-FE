@@ -5,6 +5,10 @@ import { AuthService } from '../../../core/services/auth/auth-service';
 import { OtpVerificationType } from '../../../core/enums/OtpVerificationType';
 import { RegisterModalService } from '../../../core/services/register-modal/register-modal-service';
 import { ToastService } from '../../../core/services/toast/toast-service';
+import { passwordError } from '../../../shared/validators/password';
+import { PHONE_NUMBER_PATTERN, phoneNumberError } from '../../../shared/validators/phone-number';
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 @Component({
   selector: 'app-register',
@@ -18,16 +22,50 @@ export class Register {
   registerModal = inject(RegisterModalService);
   private toastService = inject(ToastService);
 
+  readonly phonePattern = PHONE_NUMBER_PATTERN;
+  readonly phoneNumberError = phoneNumberError;
+  readonly passwordError = passwordError;
+
   registerObj = signal<RegisterModel>(emptyRegisterModel());
+  showPassword = signal(false);
+  showConfirmPassword = signal(false);
+
+  togglePassword() {
+    this.showPassword.update((shown) => !shown);
+  }
+
+  toggleConfirmPassword() {
+    this.showConfirmPassword.update((shown) => !shown);
+  }
 
   onClose() {
     this.registerObj.set(emptyRegisterModel());
+    this.showPassword.set(false);
+    this.showConfirmPassword.set(false);
     this.registerModal.close();
   }
 
   onLoginClick() {
     this.onClose();
     this.router.navigate(['/login']);
+  }
+
+  /** The message to show under the email, or null for none. Waits until the user has left the field. */
+  emailError(leftField: boolean): string | null {
+    const email = this.registerObj().email;
+    return leftField && email && !EMAIL_PATTERN.test(email) ? 'Enter a valid email address.' : null;
+  }
+
+  /** True once every field is filled in and valid, and the passwords match. */
+  canRegister(): boolean {
+    const form = this.registerObj();
+    return (
+      Object.values(form).every((value) => value.trim()) &&
+      !this.emailError(true) &&
+      !phoneNumberError(form.phoneNumber, true) &&
+      !passwordError(form.password, true) &&
+      form.password === form.confirmPassword
+    );
   }
 
   onRegisterClick() {

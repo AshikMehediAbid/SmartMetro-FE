@@ -1,99 +1,138 @@
 @if (registerModal.isOpen()) {
   <div class="register-backdrop">
-    <div class="register-card" role="dialog" aria-modal="true" aria-labelledby="register-dialog-title">
-      <button type="button" class="close-button" aria-label="Close registration" (click)="onClose()">×</button>
+    <div class="register-dialog" role="dialog" aria-modal="true" aria-labelledby="register-dialog-title">
+      <form class="auth-form">
+        <button type="button" class="close-button" aria-label="Close registration" (click)="onClose()">×</button>
 
-      <div class="register-header">
         <h2 id="register-dialog-title">Create Account</h2>
-        <p>Register to get started with Smart Metro Service.</p>
-      </div>
+        <p class="auth-subtitle">Register to get started with Smart Metro Service.</p>
 
-      <form>
-        <!-- Name -->
         <div class="form-group">
-          <label for="name">Full Name</label>
-
+          <label for="name">Full Name <span class="text-danger" aria-hidden="true">*</span></label>
           <input
+            type="text"
             id="name"
             name="name"
-            type="text"
-            placeholder="Enter your full name"
+            autocomplete="name"
             [(ngModel)]="registerObj().name"
             required
+            placeholder="Enter your full name"
           />
         </div>
 
-        <!-- Email -->
-        <div class="form-group">
-          <label for="email">Email</label>
+        <div class="form-row">
+          <div class="form-group">
+            @let emailMessage = emailError(!!email.touched);
+            <label for="email">Email <span class="text-danger" aria-hidden="true">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              #email="ngModel"
+              [(ngModel)]="registerObj().email"
+              required
+              placeholder="Enter your email"
+              [class.invalid]="emailMessage"
+              [attr.aria-invalid]="!!emailMessage"
+            />
+            @if (emailMessage) {
+              <p class="field-error" role="alert">{{ emailMessage }}</p>
+            }
+          </div>
 
-          <input
-            id="email"
-            name="email"
-            type="email"
-            placeholder="Enter your email"
-            [(ngModel)]="registerObj().email"
-            required
-          />
+          <div class="form-group">
+            @let phoneError = phoneNumberError(registerObj().phoneNumber, !!phone.touched);
+            <label for="phoneNumber">Phone Number <span class="text-danger" aria-hidden="true">*</span></label>
+            <input
+              type="tel"
+              id="phoneNumber"
+              name="phoneNumber"
+              autocomplete="tel"
+              inputmode="numeric"
+              [pattern]="phonePattern"
+              #phone="ngModel"
+              [(ngModel)]="registerObj().phoneNumber"
+              required
+              placeholder="01XXXXXXXXX"
+              [class.invalid]="phoneError"
+              [attr.aria-invalid]="!!phoneError"
+            />
+            @if (phoneError) {
+              <p class="field-error" role="alert">{{ phoneError }}</p>
+            }
+          </div>
         </div>
 
-        <!-- Phone Number -->
-        <div class="form-group">
-          <label for="phoneNumber">Phone Number</label>
+        <div class="form-row">
+          <div class="form-group">
+            @let passwordMessage = passwordError(registerObj().password, !!password.touched);
+            <label for="password">Password <span class="text-danger" aria-hidden="true">*</span></label>
+            <div class="password-field">
+              <input
+                [type]="showPassword() ? 'text' : 'password'"
+                id="password"
+                name="password"
+                autocomplete="new-password"
+                #password="ngModel"
+                [(ngModel)]="registerObj().password"
+                required
+                placeholder="Enter password"
+                [class.invalid]="passwordMessage"
+                [attr.aria-invalid]="!!passwordMessage"
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                (click)="togglePassword()"
+              >
+                <i class="bi" [class.bi-eye]="!showPassword()" [class.bi-eye-slash]="showPassword()" aria-hidden="true"></i>
+              </button>
+            </div>
+            @if (passwordMessage) {
+              <p class="field-error" role="alert">{{ passwordMessage }}</p>
+            }
+          </div>
 
-          <input
-            id="phoneNumber"
-            name="phoneNumber"
-            type="tel"
-            placeholder="Enter your phone number"
-            [(ngModel)]="registerObj().phoneNumber"
-            required
-          />
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password <span class="text-danger" aria-hidden="true">*</span></label>
+            <div class="password-field">
+              <input
+                [type]="showConfirmPassword() ? 'text' : 'password'"
+                id="confirmPassword"
+                name="confirmPassword"
+                autocomplete="new-password"
+                [(ngModel)]="registerObj().confirmPassword"
+                required
+                placeholder="Re-enter password"
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                [attr.aria-label]="showConfirmPassword() ? 'Hide confirm password' : 'Show confirm password'"
+                (click)="toggleConfirmPassword()"
+              >
+                <i class="bi" [class.bi-eye]="!showConfirmPassword()" [class.bi-eye-slash]="showConfirmPassword()" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- Password -->
-        <div class="form-group">
-          <label for="password">Password</label>
+        @if (registerObj().confirmPassword && registerObj().password !== registerObj().confirmPassword) {
+          <p class="field-error" role="alert">Passwords do not match.</p>
+        }
 
-          <input
-            id="password"
-            name="password"
-            type="password"
-            placeholder="Enter your password"
-            [(ngModel)]="registerObj().password"
-            required
-          />
-        </div>
+        <button
+          type="submit"
+          class="btn btn-success btn-sm"
+          [disabled]="!canRegister()"
+          (click)="onRegisterClick()"
+        >
+          Create Account
+        </button>
 
-        <!-- Confirm Password -->
-        <div class="form-group">
-          <label for="confirmPassword">Confirm Password</label>
-
-          <input
-            id="confirmPassword"
-            name="confirmPassword"
-            type="password"
-            placeholder="Confirm your password"
-            [(ngModel)]="registerObj().confirmPassword"
-            required
-          />
-        </div>
-
-        <!-- Register Button -->
-        <div class="form-actions">
-          <button
-            type="submit"
-            class="register-btn"
-            [disabled]="registerObj().password !== registerObj().confirmPassword"
-            (click)="onRegisterClick()"
-          >
-            Create Account
-          </button>
-        </div>
-        <div class="login-link">
-          <span>Already have an account?</span>
-          <a (click)="onLoginClick()">Login</a>
-        </div>
+        <p class="auth-switch">Already have an account? <a (click)="onLoginClick()">Login</a></p>
       </form>
     </div>
   </div>

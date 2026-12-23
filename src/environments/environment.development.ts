@@ -1,5 +1,4 @@
+// Used by `ng serve` / `npm start` (local testing).
 export const environment = {
-    //API_BASE_URL: "https://localhost:7246/api/"
-    //API_BASE_URL: "https://carnival-botanist-stroller.ngrok-free.dev"
-    API_BASE_URL: "https://structure-used-tuesday-give.trycloudflare.com/api/"
+    API_BASE_URL: "https://localhost:7246/api/"
 };

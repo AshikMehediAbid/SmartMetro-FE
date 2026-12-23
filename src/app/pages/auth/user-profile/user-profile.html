@@ -68,39 +68,86 @@
               <div class="password-form">
                 <div class="form-group">
                   <label for="currentPassword">Current Password</label>
-                  <input
-                    id="currentPassword"
-                    type="password"
-                    class="form-control"
-                    placeholder="Enter current password"
-                    [(ngModel)]="changePasswordObj().currentPassword"
-                  />
+                  <div class="password-field">
+                    <input
+                      id="currentPassword"
+                      [type]="shownPasswords().current ? 'text' : 'password'"
+                      class="form-control"
+                      placeholder="Enter current password"
+                      [(ngModel)]="changePasswordObj().currentPassword"
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password"
+                      [attr.aria-label]="shownPasswords().current ? 'Hide current password' : 'Show current password'"
+                      (click)="togglePassword('current')"
+                    >
+                      <i class="bi" [class.bi-eye]="!shownPasswords().current" [class.bi-eye-slash]="shownPasswords().current" aria-hidden="true"></i>
+                    </button>
+                  </div>
                 </div>
 
                 <div class="form-group">
+                  @let newPasswordError = passwordError(changePasswordObj().newPassword, !!newPassword.touched);
                   <label for="newPassword">New Password</label>
-                  <input
-                    id="newPassword"
-                    type="password"
-                    class="form-control"
-                    placeholder="Enter new password"
-                    [(ngModel)]="changePasswordObj().newPassword"
-                  />
+                  <div class="password-field">
+                    <input
+                      id="newPassword"
+                      [type]="shownPasswords().new ? 'text' : 'password'"
+                      class="form-control"
+                      placeholder="Enter new password"
+                      #newPassword="ngModel"
+                      [(ngModel)]="changePasswordObj().newPassword"
+                      [class.invalid]="newPasswordError"
+                      [attr.aria-invalid]="!!newPasswordError"
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password"
+                      [attr.aria-label]="shownPasswords().new ? 'Hide new password' : 'Show new password'"
+                      (click)="togglePassword('new')"
+                    >
+                      <i class="bi" [class.bi-eye]="!shownPasswords().new" [class.bi-eye-slash]="shownPasswords().new" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  @if (newPasswordError) {
+                    <p class="field-error" role="alert">{{ newPasswordError }}</p>
+                  }
                 </div>
 
                 <div class="form-group">
                   <label for="confirmPassword">Confirm New Password</label>
-                  <input
-                    id="confirmPassword"
-                    type="password"
-                    class="form-control"
-                    placeholder="Re-enter your new password"
-                    [(ngModel)]="changePasswordObj().confirmPassword"
-                  />
+                  <div class="password-field">
+                    <input
+                      id="confirmPassword"
+                      [type]="shownPasswords().confirm ? 'text' : 'password'"
+                      class="form-control"
+                      placeholder="Re-enter your new password"
+                      [(ngModel)]="changePasswordObj().confirmPassword"
+                      [class.invalid]="passwordsDiffer()"
+                      [attr.aria-invalid]="passwordsDiffer()"
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password"
+                      [attr.aria-label]="shownPasswords().confirm ? 'Hide confirm password' : 'Show confirm password'"
+                      (click)="togglePassword('confirm')"
+                    >
+                      <i class="bi" [class.bi-eye]="!shownPasswords().confirm" [class.bi-eye-slash]="shownPasswords().confirm" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  @if (passwordsDiffer()) {
+                    <p class="field-error" role="alert">Passwords do not match.</p>
+                  }
                 </div>
 
                 <div class="password-actions">
-                  <button type="button" class="update-password-btn" (click)="onUpdatePasswordClick()">
+                  <button
+                    type="button"
+                    class="update-password-btn"
+                    [disabled]="!canUpdatePassword()"
+                    (click)="onUpdatePasswordClick()"
+                  >
                     Update Password
                   </button>
                 </div>

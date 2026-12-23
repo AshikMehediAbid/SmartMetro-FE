@@ -3,6 +3,9 @@ import { AuthService } from '../../../core/services/auth/auth-service';
 import { KeycloakService } from '../../../core/services/keycloak/keycloak-service';
 import { ToastService } from '../../../core/services/toast/toast-service';
 import { FormsModule } from '@angular/forms';
+import { passwordError } from '../../../shared/validators/password';
+
+const ALL_HIDDEN = { current: false, new: false, confirm: false };
 
 @Component({
   selector: 'app-user-profile',
@@ -15,6 +18,8 @@ export class UserProfile implements OnInit {
   private keycloakService = inject(KeycloakService);
   private toastService = inject(ToastService);
 
+  readonly passwordError = passwordError;
+
   userInfo = signal<UserProfileModel | null>(null);
   isKeycloakUser = signal(false);
   toggleChangePasswordVisible = signal<boolean>(false);
@@ -23,6 +28,7 @@ export class UserProfile implements OnInit {
     newPassword: '',
     confirmPassword: '',
   });
+  shownPasswords = signal(ALL_HIDDEN);
 
   ngOnInit() {
     this.isKeycloakUser.set(this._authService.getAuthProvider() === 'keycloak');
@@ -48,7 +54,28 @@ export class UserProfile implements OnInit {
       return;
     }
 
+    this.shownPasswords.set(ALL_HIDDEN);
     this.toggleChangePasswordVisible.set(!this.toggleChangePasswordVisible());
+  }
+
+  togglePassword(field: keyof typeof ALL_HIDDEN) {
+    this.shownPasswords.update((shown) => ({ ...shown, [field]: !shown[field] }));
+  }
+
+  /** True once the user has started to repeat the new password and it is not the same. */
+  passwordsDiffer(): boolean {
+    const form = this.changePasswordObj();
+    return !!form.confirmPassword && form.newPassword !== form.confirmPassword;
+  }
+
+  /** True once every field is filled in, the new password is long enough and it is repeated correctly. */
+  canUpdatePassword(): boolean {
+    const form = this.changePasswordObj();
+    return (
+      Object.values(form).every((value) => value.trim()) &&
+      !passwordError(form.newPassword, true) &&
+      !this.passwordsDiffer()
+    );
   }
 
   onUpdatePasswordClick() {
@@ -56,6 +83,7 @@ export class UserProfile implements OnInit {
       next: (response) => {
         this.toastService.success(response.message);
         this.toggleChangePasswordVisible.set(false);
+        this.shownPasswords.set(ALL_HIDDEN);
         this.changePasswordObj.set({
           currentPassword: '',
           newPassword: '',
