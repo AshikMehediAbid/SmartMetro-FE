@@ -1,0 +1,145 @@
+:host {
+  --surface: #0c2f3a;
+  --text: #f6faf8;
+  --muted: #a9c4c8;
+  --teal: #5cc4c2;
+  --coral: #e16e4d;
+  display: block;
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Lines up with the sections of the home page. */
+.footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 48px clamp(20px, 5vw, 64px) 24px;
+}
+
+.footer-main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 36px 64px;
+}
+
+.footer-about {
+  flex: 1 1 260px;
+  max-width: 340px;
+}
+
+.footer-about p {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+/* Same logo as the navbar, in colours for a dark background. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand-name span { color: var(--teal); }
+.brand-mark { display: flex; align-items: end; gap: 3px; height: 25px; transform: skew(-17deg); }
+.brand-mark span { display: block; width: 5px; border-radius: 3px; background: var(--teal); }
+.brand-mark span:nth-child(1) { height: 13px; opacity: 0.55; }
+.brand-mark span:nth-child(2) { height: 20px; }
+.brand-mark span:nth-child(3) { height: 25px; background: var(--coral); }
+
+.footer-links {
+  display: flex;
+  gap: clamp(40px, 7vw, 96px);
+}
+
+.footer-links h2 {
+  margin: 0 0 10px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.footer-links ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  display: inline-block;
+  padding: 5px 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.brand:focus-visible,
+.footer-links a:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.metro-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 12px;
+  margin: 40px 0 20px;
+  background: linear-gradient(var(--teal), var(--teal)) center / 100% 2px no-repeat;
+}
+
+.metro-line span {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--teal);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+/* The last stop, in the logo's accent colour. */
+.metro-line span:last-child {
+  border-color: var(--coral);
+  background: var(--coral);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 520px) {
+  .footer-inner {
+    padding: 36px var(--page-gutter) 20px;
+  }
+
+  .footer-links {
+    flex: 1 1 100%;
+  }
+
+  .footer-links > div {
+    flex: 1;
+  }
+
+  /* Taller rows, easier to tap. */
+  .footer-links a {
+    padding: 9px 0;
+  }
+}
