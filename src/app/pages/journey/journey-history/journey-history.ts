@@ -149,7 +149,12 @@ export class JourneyHistory {
   }
 
   private navigate(query: JourneyListQuery): void {
-    this.router.navigate([], { relativeTo: this.route, queryParams: toJourneyQueryParams(query) });
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: toJourneyQueryParams(query),
+      // Same page with other filters, so it stays where it is.
+      scroll: 'manual',
+    });
   }
 
   private load(query: JourneyListQuery): Observable<LoadResult> {

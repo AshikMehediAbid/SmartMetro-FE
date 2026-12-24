@@ -6,11 +6,12 @@ import { ToastComponent } from './shared/widgets/toast/toast';
 import { Login } from './pages/auth/login/login';
 import { Register } from './pages/auth/register/register';
 import { Navbar } from './shared/widgets/navbar/navbar';
+import { Footer } from './shared/widgets/footer/footer';
 import { Swipe } from './shared/directives/swipe';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ToastComponent, Login, Register, Navbar, Swipe],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ToastComponent, Login, Register, Navbar, Footer, Swipe],
   templateUrl: './app.html',
   styleUrl: './app.css',
   host: { '(document:keydown.escape)': 'closeMobileMenu()' },

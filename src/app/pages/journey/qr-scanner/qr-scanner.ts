@@ -94,6 +94,7 @@ export class QrScanner {
         gate: this.draftGate,
       },
       replaceUrl: true,
+      scroll: 'manual',
     });
   }
 
