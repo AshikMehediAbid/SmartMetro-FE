@@ -1,11 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { PaymentService, PaymentStatus } from '../../../core/services/payment/payment-service';
 
 @Component({
   selector: 'app-payment-successful',
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   templateUrl: './payment-successful.html',
   styleUrl: './payment-successful.css',
 })
@@ -57,6 +57,6 @@ export class PaymentSuccessful {
   }
 
   retryPayment(): void {
-    this.router.navigate(['/ticket-purchase']);
+    this.router.navigate(['/dashboard']);
   }
 }
