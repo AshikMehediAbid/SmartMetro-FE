@@ -1,5 +1,5 @@
 export const environment = {
     //API_BASE_URL: "https://localhost:7246/api/"
     //API_BASE_URL: "https://carnival-botanist-stroller.ngrok-free.dev"
-    API_BASE_URL: "https://command-available-genius-mechanism.trycloudflare.com/api/"
+    API_BASE_URL: "https://age-accountability-copied-coated.trycloudflare.com/api/"
 };
