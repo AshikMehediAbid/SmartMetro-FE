@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth/auth-service';
+import { ToastService } from '../../../core/services/toast/toast-service';
 
 @Component({
   selector: 'app-verify-email',
@@ -13,6 +14,7 @@ export class VerifyEmail implements OnInit {
   private route = inject(ActivatedRoute);
   router = inject(Router);
   _authService = inject(AuthService);
+  private toastService = inject(ToastService);
 
   email = '';
   otp = '';
@@ -27,11 +29,11 @@ export class VerifyEmail implements OnInit {
   verifyOtp() {
     this._authService.verifyEmail(this.email, this.otp).subscribe({
       next: (response) => {
-        alert(response.message);
+        this.toastService.success(response?.message ?? 'Email verified successfully.');
         this.router.navigate(['/login']);
       },
       error: (error) => {
-        alert(error.error?.message ?? 'Verification failed.');
+        this.toastService.error(error.error?.message ?? 'Verification failed.');
       },
     });
   }
