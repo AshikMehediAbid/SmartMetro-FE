@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth/auth-service';
+import { ToastService } from '../../core/services/toast/toast-service';
 import { OtpVerificationType } from '../../core/enums/OtpVerificationType';
 
 @Component({
@@ -20,6 +21,7 @@ export class VerifyOtp {
   router = inject(Router);
 
   _authService = inject(AuthService);
+  private toastService = inject(ToastService);
 
   ngOnInit(): void {
     this.route.queryParams.subscribe((params) => {
@@ -55,11 +57,11 @@ export class VerifyOtp {
 
     this._authService.verifyOTP(otpVerificationObj).subscribe({
       next: (response) => {
-        alert(response.message);
+        this.toastService.success(response?.message ?? 'OTP verified successfully.');
         this.afterSuccessfulVerificationNavigateTo();
       },
       error: (error) => {
-        alert(error.error?.message ?? 'Verification failed.');
+        this.toastService.error(error.error?.message ?? 'Verification failed.');
       },
     });
   }
